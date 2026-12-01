@@ -14,6 +14,7 @@ class SendEnrollmentApprovedNotification implements ShouldQueue
     use InteractsWithQueue;
 
     public int $tries = 3;
+
     public int $backoff = 10;
 
     public function handle(EnrollmentApproved $event): void
@@ -30,9 +31,8 @@ class SendEnrollmentApprovedNotification implements ShouldQueue
     {
         Log::error('SendEnrollmentApprovedNotification gagal setelah seluruh percobaan.', [
             'request_id' => $event->enrollmentRequest->id,
-            'error'      => $exception->getMessage(),
-            'trace'      => $exception->getTraceAsString(),
+            'error' => $exception->getMessage(),
+            'trace' => $exception->getTraceAsString(),
         ]);
     }
 }
-

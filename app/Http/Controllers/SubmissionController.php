@@ -4,6 +4,4 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Api\SubmissionController as ApiSubmissionController;
 
-class SubmissionController extends ApiSubmissionController
-{
-}
+class SubmissionController extends ApiSubmissionController {}

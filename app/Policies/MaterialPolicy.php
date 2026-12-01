@@ -28,8 +28,8 @@ class MaterialPolicy
         }
 
         // Ambil data course tanpa memicu LazyLoadingViolationException
-        $course = $material->relationLoaded('course') 
-            ? $material->course 
+        $course = $material->relationLoaded('course')
+            ? $material->course
             : Course::find($material->course_id);
 
         if (! $course) {
@@ -74,8 +74,8 @@ class MaterialPolicy
             return true;
         }
 
-        $course = $material->relationLoaded('course') 
-            ? $material->course 
+        $course = $material->relationLoaded('course')
+            ? $material->course
             : Course::find($material->course_id);
 
         if ($course && (int) $course->lecturer_id === (int) $user->id) {
@@ -94,8 +94,8 @@ class MaterialPolicy
             return true;
         }
 
-        $course = $material->relationLoaded('course') 
-            ? $material->course 
+        $course = $material->relationLoaded('course')
+            ? $material->course
             : Course::find($material->course_id);
 
         if ($course && (int) $course->lecturer_id === (int) $user->id) {

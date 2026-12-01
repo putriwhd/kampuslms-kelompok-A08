@@ -14,8 +14,5 @@ class EnrollmentApproved
     /**
      * Event yang dipicu saat dosen menyetujui pendaftaran mahasiswa.
      */
-    public function __construct(public EnrollmentRequest $enrollmentRequest)
-    {
-    }
+    public function __construct(public EnrollmentRequest $enrollmentRequest) {}
 }
-
