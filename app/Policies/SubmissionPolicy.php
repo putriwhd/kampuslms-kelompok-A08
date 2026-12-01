@@ -59,10 +59,10 @@ class SubmissionPolicy
         }
 
         if ($user->role === 'mahasiswa') {
-            return (int) $submission->user_id === (int) $user->getKey();
+          return (int) $submission->user_id === (int) $user->getKey();
         }
 
-        return false;
+        return false ;
     }
 
     /**
