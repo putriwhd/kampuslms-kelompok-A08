@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Course extends Model
 {
@@ -53,5 +54,31 @@ class Course extends Model
     public function enrollmentRequests(): HasMany
     {
         return $this->hasMany(EnrollmentRequest::class);
+    }
+
+    public function deleteWithRelatedContent(): void
+    {
+        $this->assignments()->chunkById(100, function ($assignments): void {
+            foreach ($assignments as $assignment) {
+                $assignment->submissions()->chunkById(100, function ($submissions): void {
+                    $submissions->each->delete();
+                });
+            }
+        });
+
+        $this->materials()->chunkById(100, function ($materials): void {
+            foreach ($materials as $material) {
+                if (
+                    $material->file_path
+                    && Storage::disk('local')->exists($material->file_path)
+                ) {
+                    Storage::disk('local')->delete($material->file_path);
+                }
+            }
+        });
+
+        Storage::disk('local')->deleteDirectory("materials/{$this->getKey()}");
+
+        $this->delete();
     }
 }

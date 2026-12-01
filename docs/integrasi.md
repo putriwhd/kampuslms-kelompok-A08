@@ -38,7 +38,7 @@ Dokumen ini mencatat rencana dan hasil uji integrasi *end-to-end* 7 langkah lint
 Sebelum uji 7 langkah di atas dijalankan bersama, catatan pengujian produksi berikut sudah terdokumentasi di [`docs/deployment.md`](deployment.md):
 1. **Keamanan berkas sensitif (`curl -I`):** Path `/.env`, `/storage/logs/laravel.log`, dan `/composer.json` seluruhnya mengembalikan `HTTP 404 Not Found`.
 2. **Skrip otorisasi API (`scripts/test-authz.sh`):** 20 dari 20 skenario otorisasi API terhadap `https://kampuslms-kelompok-a08-production-66912567.up.railway.app/api/v1` memperoleh status **PASS**.
-3. **Suite pengujian otomatis lokal (`php artisan test`):** Seluruh **119 test (837 assertions)** berstatus **PASSED** setelah pembersihan kode dan penyeragaman backend.
+3. **Suite pengujian otomatis lokal (`php artisan test`):** Seluruh **120 test (840 assertions)** berstatus **PASSED** setelah penambahan test regresi endpoint hapus mata kuliah API.
 
 ---
 

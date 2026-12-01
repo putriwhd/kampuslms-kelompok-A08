@@ -95,6 +95,18 @@ class ApiEndpointsTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_admin_can_delete_course_through_api(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $course = Course::factory()->create();
+
+        $this->actingAs($admin, 'sanctum')
+            ->deleteJson("/api/v1/courses/{$course->id}")
+            ->assertNoContent();
+
+        $this->assertDatabaseMissing('courses', ['id' => $course->id]);
+    }
+
     public function test_assignment_endpoints_use_schema_fields_and_enforce_course_ownership(): void
     {
         $lecturer = User::factory()->dosen()->create();

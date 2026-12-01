@@ -24,7 +24,7 @@ class EnrollmentController extends Controller
     {
         $user = $request->user();
 
-        $currentSks = $this->currentSks($user);
+        $currentSks = $user->activeCourseSks();
 
         $query = Course::query()
             ->where('status', 'active')
@@ -122,7 +122,7 @@ class EnrollmentController extends Controller
             return back()->with('error', 'Pendaftaran gagal diajukan karena kelas sudah penuh (kapasitas maksimal '.self::MAX_CAPACITY.' mahasiswa).');
         }
 
-        $currentSks = $this->currentSks($user);
+        $currentSks = $user->activeCourseSks();
         if (($currentSks + $course->sks) > self::MAX_SKS) {
             return back()->with('error', 'Pendaftaran gagal diajukan karena total SKS Anda akan melebihi batas maksimal '.self::MAX_SKS.' SKS.');
         }
@@ -185,7 +185,7 @@ class EnrollmentController extends Controller
                 return 'Kelas sudah mencapai kapasitas maksimal '.self::MAX_CAPACITY.' mahasiswa.';
             }
 
-            $currentSks = $this->currentSks($student);
+            $currentSks = $student->activeCourseSks();
 
             if (($currentSks + $course->sks) > self::MAX_SKS) {
                 return 'Persetujuan ditolak karena total SKS mahasiswa akan melebihi batas maksimal '.self::MAX_SKS.' SKS.';
@@ -258,10 +258,4 @@ class EnrollmentController extends Controller
         return back()->with('success', 'Permintaan pendaftaran mahasiswa '.$enrollmentRequest->student->name.' berhasil ditolak.');
     }
 
-    private function currentSks(User $student): int
-    {
-        return (int) $student->courses()
-            ->where('courses.status', 'active')
-            ->sum('courses.sks');
-    }
 }

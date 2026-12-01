@@ -1,76 +1,32 @@
 # Dokumentasi Performa Kampus LMS
 
-## 1. Tabel Pengukuran Performa
+## 1. Pengukuran Debugbar
 
-Tabel berikut membandingkan hasil pengukuran sebelum dan sesudah optimasi. Target anggaran adalah **kurang dari 15 query** untuk setiap halaman atau endpoint. Data waktu dan query diperoleh dari hasil Laravel Debugbar.
+Angka berikut dibaca dari pasangan screenshot di `docs/Hasil Optimasi/`. Ini adalah satu request per screenshot, bukan rata-rata benchmark; dataset dan waktu request dapat berbeda. Hasil pengukuran tidak selalu menunjukkan penurunan waktu atau jumlah query, sehingga angka tersebut tidak digunakan untuk menyatakan semua halaman memenuhi target.
 
-| Halaman / Endpoint | Sebelum: Query | Sesudah: Query | Sebelum: Waktu | Sesudah: Waktu | Konsumsi Memori | Status Sesudah |
-|---|---:|---:|---:|---:|---|---|
-| Dashboard mahasiswa | 7 | 7 | 9,9 ms | 112 ms | Tidak tersedia | Memenuhi |
-| Rekap nilai mahasiswa | 9 | 8 | 222 ms | 12,01 ms | Tidak tersedia | Memenuhi |
-| Dashboard dosen | 10 | 13 | 18,03 ms | 28,59 ms | Tidak tersedia | Memenuhi |
-| Daftar mata kuliah | 10 | 8 | 19,63 ms | 27,07 ms | Tidak tersedia | Memenuhi |
-| Detail mata kuliah | 10 | 10 | 20,54 ms | 113 ms | Tidak tersedia | Memenuhi |
-| Detail materi | 10 | 8 | 39,08 ms | 23,89 ms | Tidak tersedia | Memenuhi |
-| Detail tugas | 25 | 8 | 41,85 ms | 7,88 ms | Tidak tersedia | Memenuhi |
-| Detail pengumpulan tugas | 22 | 11 | 27,19 ms | 15,04 ms | Tidak tersedia | Memenuhi |
-| Rekap nilai dosen | 11 | 10 | 39,35 ms | 68,51 ms | Tidak tersedia | Memenuhi |
-
-### Hasil Analisis Sebelum
-
-### Cakupan Pengukuran Halaman Utama
-
-Tabel di atas memuat seluruh pasangan screenshot yang saat ini memiliki angka. Matriks berikut mencatat halaman utama lain agar cakupannya terlihat; tanda "Belum diukur" berarti belum ada angka sebelum/sesudah yang dapat dibandingkan pada dataset dan kondisi yang sama. Jangan mengganti nilai tersebut dengan estimasi.
-
-| Halaman utama | Sebelum: query/waktu | Sesudah: query/waktu | Bukti/status |
+| Halaman (role dosen) | Sebelum: query / waktu | Sesudah: query / waktu | Bukti sebelum → sesudah |
 |---|---:|---:|---|
-| Dashboard admin | Belum diukur | Belum diukur | Perlu benchmark terpisah untuk role admin. |
-| Dashboard dosen | Belum diukur | Belum diukur | Perlu benchmark terpisah untuk role dosen. |
-| Dashboard mahasiswa | Belum diukur | Belum diukur | Perlu benchmark terpisah untuk role mahasiswa. |
-| Daftar mata kuliah | 9 query / 125 ms | 8 query / 95,13 ms | Angka screenshot tersedia; role dan ukuran dataset perlu dicatat saat pengukuran ulang. |
-| Detail mata kuliah | 10 query / 136 ms | 11 query / 195 ms | Angka screenshot tersedia; hasil tunggal sesudah lebih tinggi dan perlu diulang. |
-| Form tambah/edit mata kuliah | Belum diukur | Belum diukur | Termasuk alur daftar pilihan dosen. |
-| Pengelolaan pendaftaran mahasiswa pada detail mata kuliah | Belum diukur | Belum diukur | Termasuk pencarian dan pagination mahasiswa. |
-| Daftar materi | Belum diukur | Belum diukur | Belum ada pasangan hasil pada tabel bukti saat ini. |
-| Detail materi | 8 query / 116 ms | 8 query / 122 ms | Angka screenshot tersedia. |
-| Daftar tugas | Belum diukur | Belum diukur | Belum ada pasangan hasil pada tabel bukti saat ini. |
-| Detail tugas | Belum diukur | Belum diukur | Pisahkan pengukuran halaman detail dari daftar pengumpulan. |
-| Rekap pengumpulan tugas dosen | 21 query / 192 ms | 18 query / 162 ms | Angka screenshot tersedia. |
-| Rekap nilai dosen (halaman) | 51 query / 411 ms | 10 query / 176 ms | Angka screenshot tersedia; test query budget juga memverifikasi `< 15`. |
-| Rekap nilai mahasiswa (halaman) | Belum diukur | Belum diukur | Query budget teruji `< 15`, tetapi pasangan waktu/query sebelum-sesudah belum dicatat. |
-| API rekap nilai dosen | Belum diukur | Belum diukur | Query budget teruji `< 15`; belum ada baseline screenshot/benchmark sebelum-sesudah. |
-| API rekap nilai mahasiswa | Belum diukur | Belum diukur | Query budget teruji `< 15`; belum ada baseline screenshot/benchmark sebelum-sesudah. |
-| Daftar pengguna admin | Belum diukur | Belum diukur | Belum ada pasangan hasil pada tabel bukti saat ini. |
-| Katalog/enrollment mata kuliah | Belum diukur | Belum diukur | Belum ada pasangan hasil pada tabel bukti saat ini. |
-| Daftar notifikasi | Belum diukur | Belum diukur | Belum ada pasangan hasil pada tabel bukti saat ini. |
+| Daftar mata kuliah | 9 / 125 ms | 8 / 95,13 ms | `DaftarMatkul1.png` → `DaftarMatku2.png` |
+| Detail mata kuliah | 10 / 136 ms | 11 / 195 ms | `DetailMatkul1.png` → `DetailMatkul2.png` |
+| Daftar materi | 8 / 116 ms | 8 / 122 ms | `DetailMateri1.png` → `DetailMateri2.png` |
+| Rekap nilai dosen | 51 / 411 ms | 10 / 176 ms | `RecapNilai1.png` → `RecapNilai2.png` |
+| Detail tugas | 21 / 192 ms | 18 / 162 ms | `RecapPengumpulanTugas1.png` → `RecapPengumpulanTugas2.png` |
 
-Untuk melengkapi angka yang belum tersedia, ukur halaman sebelum dan sesudah pada database dengan isi identik, catat role, jumlah baris relevan, jumlah query, serta waktu respons. Gunakan sedikitnya lima pengukuran untuk waktu respons dan laporkan rata-ratanya; jangan membandingkan request pertama yang mengisi cache dengan request yang memakai cache.
+Kelima pengukuran sesudah berada pada 8–18 query; detail tugas menunjukkan 18 query. Pasangan detail mata kuliah, daftar materi, dan detail tugas juga menunjukkan waktu sesudah yang lebih tinggi daripada sebelum; hasil satu kali ini tidak cukup untuk menyimpulkan regresi atau peningkatan waktu. Ulangi benchmark dengan dataset dan kondisi cache yang sama sebelum membuat kesimpulan waktu respons. Screenshot tidak menampilkan angka konsumsi memori yang dapat dicatat.
 
-## Bukti Screenshot dari Folder `Hasil Optimasi`
-Hasil Debugbar sebelum optimasi menunjukkan bahwa:
+## 2. Cakupan Uji Anggaran Query
 
-- Rekap nilai dosen sudah menggunakan jumlah query 11, sedangkan rekap nilai mahasiswa menggunakan 9 query.
-- Dashboard mahasiswa dan dosen, daftar mata kuliah, detail mata kuliah, serta detail materi masih berada di bawah batas 15 query.
-- Detail tugas menggunakan 25 query dan detail pengumpulan tugas menggunakan 22 query.
-- Detail tugas memiliki banyak query policy dan loading course yang berulang untuk setiap item tugas.
-- Detail pengumpulan tugas memuat submission, mahasiswa, grade, jumlah data, serta beberapa query policy secara terpisah.
-- Kedua endpoint tersebut belum memenuhi target sebelum optimasi, tetapi hasil terbaru sesudah optimasi sudah memenuhi target.
+`tests/Feature/QueryBudgetTest.php` mengukur jumlah query dalam request aplikasi dan menegaskan batas **kurang dari 15** untuk halaman rekap nilai dosen/mahasiswa, API rekap nilai dosen/mahasiswa, detail tugas, dan rekap pengumpulan tugas. Ini adalah batas pengujian pada fixture yang dibuat test, bukan hasil Debugbar produksi atau jaminan semua route.
 
-### Hasil Analisis Sesudah
+`tests/Feature/NPlusOneQueryScalingTest.php` membandingkan katalog mahasiswa pada 3 dan 30 mata kuliah serta memastikan jumlah query tetap sama dan di bawah 15. Jalankan pengujian ini setelah perubahan query:
 
-Hasil Debugbar sesudah optimasi menunjukkan bahwa:
+```bash
+php artisan test --filter='QueryBudgetTest|NPlusOneQueryScalingTest'
+```
 
-- Keseluruhan sembilan pengukuran telah memenuhi batas kurang dari 15 query.
-- Rekap nilai mahasiswa turun dari 9 menjadi 8 query dan waktu turun dari 222 ms menjadi 12,01 ms.
-- Detail materi turun dari 10 menjadi 8 query dan waktu turun dari 39,08 ms menjadi 23,89 ms.
-- Rekap nilai dosen turun dari 11 menjadi 10 query.
-- Detail tugas turun dari 25 menjadi 8 query dan waktu turun dari 41,85 ms menjadi 7,88 ms.
-- Detail pengumpulan tugas turun dari 22 menjadi 11 query dan waktu turun dari 27,19 ms menjadi 15,04 ms.
-- Detail tugas dan detail pengumpulan tugas kini memenuhi target kurang dari 15 query.
+Untuk benchmark waktu yang dapat dibandingkan, gunakan database dan jumlah data identik, catat role serta endpoint, pisahkan request cache dingin dan hangat, dan laporkan rata-rata dari beberapa pengukuran. Jangan mengisi hasil yang belum diukur dengan estimasi.
 
-Konsumsi memori tidak tercantum pada lampiran Debugbar, sehingga angka memori tidak tersedia dan tidak dibuat estimasi.
-
-## 2. Penjelasan N+1 Guard dan Eager Loading
+## 3. Penjelasan N+1 Guard dan Eager Loading
 
 ### N+1 Guard dengan `preventLazyLoading()`
 
@@ -117,7 +73,7 @@ Rekap nilai mahasiswa juga membatasi dan memuat relasi tugas, submission milik p
         ->where('status', 'published')
         ->with([
             'submissions' => fn ($submissions) => $submissions
-                ->where('user_id', $userId)
+                ->where('user_id', $request->user()->getKey())
                 ->with('grade'),
         ]),
 ])
@@ -132,9 +88,9 @@ $course->students()->with([
 ]);
 ```
 
-Hasil Debugbar terbaru membuktikan detail tugas mencapai 8 query dan detail pengumpulan tugas mencapai 11 query. Eager loading, penghitungan agregat, pembatasan kolom, serta pengurangan query policy mampu menurunkan kedua endpoint di bawah target 15 query.
+Anggaran query untuk halaman detail dan rekap pengumpulan tugas diuji terpisah di `QueryBudgetTest`; hasil screenshot Debugbar pada bagian 1 berasal dari pengukuran lain dan tidak boleh dianggap sebagai hitungan yang sama.
 
-## 3. Penjelasan Indeks Database
+## 4. Penjelasan Indeks Database
 
 Indeks tambahan didefinisikan pada [2026_11_02_000000_add_performance_indexes_table.php](/C:/Proweb/kampuslms-kelompok-A08/database/migrations/2026_11_02_000000_add_performance_indexes_table.php).
 
@@ -173,7 +129,7 @@ Indeks `(assignment_id, is_late, submitted_at)` mempercepat pencarian submission
 
 Indeks mempercepat penyelesaian query database, tetapi tidak mengurangi jumlah query secara otomatis. Pengurangan query tetap harus dilakukan melalui eager loading, pagination, agregasi, dan guard N+1.
 
-## 4. Analisis Strategi Caching
+## 5. Analisis Strategi Caching
 
 ### Data yang Di-cache
 
@@ -197,7 +153,7 @@ Data dashboard yang disimpan dalam cache meliputi:
 
 Key cache dipisahkan berdasarkan versi dan pengguna atau scope, misalnya `dosen:{user_id}` dan `mahasiswa:{user_id}`. TTL cache adalah sepuluh menit.
 
-[AppServiceProvider.php](/C:/Proweb/kampuslms-kelompok-A08/app/Providers/AppServiceProvider.php) meningkatkan versi dashboard ketika model `User`, `Course`, `EnrollmentRequest`, `Material`, `Assignment`, `Submission`, atau `Grade` disimpan atau dihapus. Perubahan versi membuat key cache lama tidak digunakan lagi, sehingga statistik dashboard tidak menunggu TTL sepuluh menit penuh setelah data berubah.
+[AppServiceProvider.php](/C:/Proweb/kampuslms-kelompok-A08/app/Providers/AppServiceProvider.php) meningkatkan versi dashboard ketika model `User`, `Course`, `EnrollmentRequest`, `Material`, `Assignment`, `Submission`, atau `Grade` disimpan atau dihapus. Alur enrollment yang mengubah pivot juga memanggil invalidasi dashboard secara eksplisit. Perubahan versi membuat key cache lama tidak digunakan lagi; entri lama kedaluwarsa setelah TTL sepuluh menit.
 
 Data agregat dashboard cocok untuk cache karena perbedaan beberapa menit masih dapat diterima dan query agregat dapat memakan biaya lebih tinggi jika dijalankan setiap pembukaan halaman.
 
@@ -223,17 +179,16 @@ Data berikut tidak disimpan dalam cache aplikasi:
 
 Jangan mengisi angka hasil bukan pengukuran yang sama dengan angka hipotetis atau hasil dari dataset berbeda.
 
-## 10. Verifikasi Automated Test Suite & Scaling Proof
+## 6. Validasi Lazy Loading dan Suite
 
-Untuk memastikan optimasi N+1 dan pencegahan Lazy Loading terbukti secara empiris di seluruh aplikasi (bukan sekadar asumsi manual), telah ditambahkan dan dijalankan automated feature test suite berikut:
+`tests/Feature/LazyLoadingGuardCoverageTest.php` mengaktifkan `Model::preventLazyLoading(true)` dan memeriksa halaman utama untuk role Admin, Dosen, dan Mahasiswa dengan fixture relasi. Tes ini mencakup halaman yang didaftarkan di test tersebut, bukan seluruh route aplikasi.
 
-### A. Pembuktian Lazy Loading Guard (`LazyLoadingGuardCoverageTest.php`)
-- **Tujuan:** Memastikan seluruh route utama aplikasi bebas dari *Lazy Loading Violation Exception* saat dipanggil oleh pengguna dengan peran yang sesuai.
-- **Mekanisme:** 
-  1. Mengaktifkan `Model::preventLazyLoading(true)` pada metode `setUp()`.
-  2. Menyiapkan fixture data relasi komprehensif (User, Course, Material, Assignment, Submission, Notification).
-  3. Menguji respons HTTP GET pada route utama untuk Admin, Dosen, dan Mahasiswa.
-- **Hasil Pengujian:**
-  ```powershell
-  php artisan test --filter=LazyLoadingGuardCoverageTest
-  # PASS: 1 passed (29 assertions)
+Verifikasi suite Laravel:
+
+```bash
+php artisan test
+```
+
+Jalankan kembali perintah tersebut setelah perubahan backend untuk memastikan seluruh feature test, termasuk anggaran query dan lazy-loading guard, tetap lulus. Hasil pengujian pada dokumentasi harus diperbarui sesuai output aktual, bukan dianggap sebagai jaminan hasil benchmark produksi.
+
+Validasi terakhir setelah perubahan ini: **120 test passed (840 assertions)**. Jumlah tersebut mencakup 119 test yang sudah ada dan satu test regresi untuk penghapusan mata kuliah melalui API.
