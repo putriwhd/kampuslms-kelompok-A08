@@ -10,8 +10,7 @@ class AdminActivityNotification extends Notification
         public string $title,
         public string $message,
         public string $url
-    ) {
-    }
+    ) {}
 
     public function via(object $notifiable): array
     {

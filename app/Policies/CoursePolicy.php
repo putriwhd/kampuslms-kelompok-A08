@@ -141,7 +141,6 @@ class CoursePolicy
                 && $user->taughtCourses()->whereKey($course->getKey())->exists());
     }
 
-
     public function enroll(User $user, Course $course, User $student): bool
     {
         return $student->role === 'mahasiswa'
@@ -159,7 +158,7 @@ class CoursePolicy
             && $course->students()->whereKey($student->getKey())->exists();
     }
 
-   public function manageStudents(User $user, Course $course): bool
+    public function manageStudents(User $user, Course $course): bool
     {
         return $user->role === 'admin'
             || (

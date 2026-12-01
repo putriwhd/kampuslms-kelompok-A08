@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Course;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -9,7 +10,7 @@ class StoreCourseRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('create', \App\Models\Course::class) ?? false;
+        return $this->user()?->can('create', Course::class) ?? false;
     }
 
     public function rules(): array
@@ -57,28 +58,28 @@ class StoreCourseRequest extends FormRequest
     {
         return [
             'code.required' => 'Kode mata kuliah wajib diisi.',
-            'code.string'   => 'Kode mata kuliah harus berupa teks.',
-            'code.max'      => 'Kode mata kuliah tidak boleh lebih dari :max karakter.',
-            'code.unique'   => 'Kode mata kuliah sudah terdaftar. Gunakan kode lain.',
+            'code.string' => 'Kode mata kuliah harus berupa teks.',
+            'code.max' => 'Kode mata kuliah tidak boleh lebih dari :max karakter.',
+            'code.unique' => 'Kode mata kuliah sudah terdaftar. Gunakan kode lain.',
 
             'name.required' => 'Nama mata kuliah wajib diisi.',
-            'name.string'   => 'Nama mata kuliah harus berupa teks.',
-            'name.max'      => 'Nama mata kuliah tidak boleh lebih dari :max karakter.',
+            'name.string' => 'Nama mata kuliah harus berupa teks.',
+            'name.max' => 'Nama mata kuliah tidak boleh lebih dari :max karakter.',
 
             'description.string' => 'Deskripsi mata kuliah harus berupa teks.',
 
             'sks.required' => 'Jumlah SKS wajib diisi.',
-            'sks.integer'  => 'Jumlah SKS harus berupa angka bulat.',
-            'sks.between'  => 'Jumlah SKS harus antara :min sampai :max.',
-            'sks.min'      => 'Jumlah SKS minimal adalah :min SKS.',
-            'sks.max'      => 'Jumlah SKS maksimal adalah :max SKS.',
+            'sks.integer' => 'Jumlah SKS harus berupa angka bulat.',
+            'sks.between' => 'Jumlah SKS harus antara :min sampai :max.',
+            'sks.min' => 'Jumlah SKS minimal adalah :min SKS.',
+            'sks.max' => 'Jumlah SKS maksimal adalah :max SKS.',
 
             'lecturer_id.required' => 'Dosen pengampu wajib dipilih.',
-            'lecturer_id.integer'  => 'Format ID dosen pengampu tidak valid.',
-            'lecturer_id.exists'   => 'Dosen pengampu yang dipilih tidak terdaftar atau bukan dosen.',
+            'lecturer_id.integer' => 'Format ID dosen pengampu tidak valid.',
+            'lecturer_id.exists' => 'Dosen pengampu yang dipilih tidak terdaftar atau bukan dosen.',
 
             'status.required' => 'Status mata kuliah wajib dipilih.',
-            'status.in'       => 'Status mata kuliah harus salah satu dari: draft, active, atau archived.',
+            'status.in' => 'Status mata kuliah harus salah satu dari: draft, active, atau archived.',
         ];
     }
 }

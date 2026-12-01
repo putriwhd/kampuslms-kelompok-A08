@@ -165,7 +165,7 @@ class AssignmentController extends Controller
 
         if ($alreadySubmitted) {
             return back()
-                ->withErrors(['file' => 'Anda sudah mengumpulkan tugas ini dan tidak dapat mengumpulkan ulang.'])
+                ->withErrors(['file' => 'Tugas gagal dikumpulkan karena Anda sudah mengumpulkan tugas ini.'])
                 ->withInput();
         }
 
@@ -217,6 +217,13 @@ class AssignmentController extends Controller
         $validated = $request->validate([
             'score' => ['required', 'numeric', 'min:0', 'max:'.$assignment->max_score],
             'feedback' => ['nullable', 'string', 'max:5000'],
+        ], [
+            'score.required' => 'Nilai wajib diisi.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai minimal 0.',
+            'score.max' => 'Nilai maksimal '.$assignment->max_score.'.',
+            'feedback.string' => 'Umpan balik harus berupa teks.',
+            'feedback.max' => 'Umpan balik maksimal 5000 karakter.',
         ]);
 
         Grade::updateOrCreate(
@@ -232,7 +239,7 @@ class AssignmentController extends Controller
 
         return redirect()
             ->route('dosen.assignments.show', $assignment)
-            ->with('success', 'Nilai submission berhasil disimpan.');
+            ->with('success', 'Nilai berhasil disimpan.');
     }
 
     public function downloadSubmission(
@@ -288,7 +295,7 @@ class AssignmentController extends Controller
                 ])
                 ->paginate(15, ['users.*'], 'submission_recap_page')
                 ->withQueryString()
-                ->through(function ($student) use ($assignment) {
+                ->through(function ($student) {
                     $submission = $student->submissions->first();
 
                     return [

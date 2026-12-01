@@ -17,6 +17,7 @@ use App\Models\User;
  * - viewSubmissions(Assignment $assignment): daftar submission untuk admin/pengampu.
  *
  * Blade: @can('view', $assignment),
+ *
  * @can('create', [\App\Models\Assignment::class, $course]),
  * @can('update', $assignment), @can('delete', $assignment), dan
  * @can('viewSubmissions', $assignment).

@@ -17,6 +17,7 @@ use App\Models\User;
  * - grade(Submission $submission): hanya dosen pengampu.
  *
  * Blade: @can('view', $submission),
+ *
  * @can('create', [\App\Models\Submission::class, $assignment]),
  * @can('update', $submission), @can('delete', $submission), dan
  * @can('grade', $submission).

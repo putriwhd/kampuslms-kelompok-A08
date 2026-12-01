@@ -17,7 +17,5 @@ class SubmissionGraded
      * Data yang dibawa: objek Submission lengkap (relasi student
      * dan assignment.course akan di-eager-load oleh Listener).
      */
-    public function __construct(public Submission $submission)
-    {
-    }
+    public function __construct(public Submission $submission) {}
 }

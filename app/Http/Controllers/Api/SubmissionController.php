@@ -41,13 +41,14 @@ class SubmissionController extends Controller
 
         Gate::authorize('create', [Submission::class, $assignment]);
 
-        $submittedAt = now('Asia/Makassar');
-        $dueAt = $assignment->due_at ? $assignment->due_at->copy()->setTimezone('Asia/Makassar') : null;
+        $timezone = config('app.timezone', 'Asia/Jakarta');
+        $submittedAt = now($timezone);
+        $dueAt = $assignment->due_at ? $assignment->due_at->copy()->setTimezone($timezone) : null;
         $isLate = $dueAt ? $submittedAt->gt($dueAt) : false;
 
         if ($isLate && ! $assignment->allow_late) {
             throw ValidationException::withMessages([
-                'file' => ['Batas waktu pengumpulan tugas telah lewat.'],
+                'file' => ['Tugas gagal dikumpulkan karena melewati batas waktu.'],
             ]);
         }
 
@@ -61,7 +62,7 @@ class SubmissionController extends Controller
         $filePath = $file->store('submissions', 'local');
 
         if (! is_string($filePath)) {
-            throw new \RuntimeException('Gagal menyimpan berkas submission.');
+            throw new \RuntimeException('Berkas pengumpulan gagal disimpan.');
         }
 
         $submission = Submission::updateOrCreate(
@@ -120,6 +121,12 @@ class SubmissionController extends Controller
         $validated = $request->validate([
             'score' => ['required', 'numeric', 'min:0', 'max:100'],
             'feedback' => ['nullable', 'string'],
+        ], [
+            'score.required' => 'Nilai wajib diisi.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai minimal 0.',
+            'score.max' => 'Nilai maksimal 100.',
+            'feedback.string' => 'Umpan balik harus berupa teks.',
         ]);
 
         // Cek apakah nilai sudah pernah dibuat sebelumnya

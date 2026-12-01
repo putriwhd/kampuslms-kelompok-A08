@@ -14,8 +14,5 @@ class EnrollmentRequested
     /**
      * Event yang dipicu saat mahasiswa mengajukan pendaftaran mandiri.
      */
-    public function __construct(public EnrollmentRequest $enrollmentRequest)
-    {
-    }
+    public function __construct(public EnrollmentRequest $enrollmentRequest) {}
 }
-

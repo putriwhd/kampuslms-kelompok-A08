@@ -7,9 +7,7 @@ use Illuminate\Notifications\Notification;
 
 class SubmissionSubmittedNotification extends Notification
 {
-    public function __construct(public Submission $submission)
-    {
-    }
+    public function __construct(public Submission $submission) {}
 
     public function via(object $notifiable): array
     {
@@ -25,7 +23,7 @@ class SubmissionSubmittedNotification extends Notification
 
         return [
             'title' => 'Tugas baru dikumpulkan',
-            'message' => ($student?->name ?? 'Mahasiswa') . ' mengumpulkan tugas "' . $assignment->title . '" pada mata kuliah ' . $course->name . '.',
+            'message' => ($student?->name ?? 'Mahasiswa').' mengumpulkan tugas "'.$assignment->title.'" pada mata kuliah '.$course->name.'.',
             'submission_id' => $submission->id,
             'assignment_id' => $assignment->id,
             'assignment_title' => $assignment->title,
