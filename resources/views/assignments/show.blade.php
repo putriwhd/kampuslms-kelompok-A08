@@ -189,6 +189,12 @@
                             <tr>
                                 <td colspan="{{ $role === 'dosen' ? 4 : 3 }}">
                                     Belum ada mahasiswa yang terdaftar di kelas ini.
+                                    <a href="{{ route($role . '.courses.show', [
+                                        'course' => $assignment->course,
+                                        'as' => $role,
+                                    ]) }}">
+                                        Kembali ke mata kuliah untuk mengelola daftar mahasiswa.
+                                    </a>
                                 </td>
                             </tr>
                         @endforelse
@@ -197,7 +203,7 @@
             </div>
 
             <div class="mt-4">
-                {{ $submissionRecap->links() }}
+                {{ $submissionRecap->links('vendor.pagination.kampuslms') }}
             </div>
         @endcan
 
