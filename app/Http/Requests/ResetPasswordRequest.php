@@ -20,4 +20,18 @@ class ResetPasswordRequest extends FormRequest
             'password' => ['required', 'confirmed', Password::defaults()],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'token.required' => 'Token pengaturan ulang kata sandi wajib diisi.',
+            'token.string' => 'Token pengaturan ulang kata sandi harus berupa teks.',
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.string' => 'Alamat email harus berupa teks.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'password.min' => 'Kata sandi minimal harus :min karakter.',
+        ];
+    }
 }

@@ -50,7 +50,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
-            'message' => 'Berhasil logout.',
+            'message' => 'Anda berhasil keluar.',
         ]);
     }
 
