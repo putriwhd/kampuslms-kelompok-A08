@@ -7,9 +7,7 @@ use Illuminate\Notifications\Notification;
 
 class NewAssignmentNotification extends Notification
 {
-    public function __construct(public Assignment $assignment)
-    {
-    }
+    public function __construct(public Assignment $assignment) {}
 
     /**
      * Saluran pengiriman: hanya database.
@@ -29,7 +27,7 @@ class NewAssignmentNotification extends Notification
     {
         return [
             'title' => $this->assignment->title,
-            'message' => 'Tugas baru pada mata kuliah ' . $this->assignment->course->name . '.',
+            'message' => 'Tugas baru pada mata kuliah '.$this->assignment->course->name.'.',
             'assignment_id' => $this->assignment->id,
             'course_name' => $this->assignment->course->name,
             'title' => $this->assignment->title,

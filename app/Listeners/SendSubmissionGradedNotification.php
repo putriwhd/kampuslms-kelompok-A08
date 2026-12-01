@@ -59,8 +59,8 @@ class SendSubmissionGradedNotification implements ShouldQueue
     {
         Log::error('SendSubmissionGradedNotification gagal setelah seluruh percobaan.', [
             'submission_id' => $event->submission->id,
-            'error'         => $exception->getMessage(),
-            'trace'         => $exception->getTraceAsString(),
+            'error' => $exception->getMessage(),
+            'trace' => $exception->getTraceAsString(),
         ]);
     }
 }

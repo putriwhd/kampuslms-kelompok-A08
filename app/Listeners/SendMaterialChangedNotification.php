@@ -3,8 +3,8 @@
 namespace App\Listeners;
 
 use App\Events\MaterialChanged;
-use App\Notifications\AdminActivityNotification;
 use App\Models\User;
+use App\Notifications\AdminActivityNotification;
 use Illuminate\Support\Facades\Notification;
 
 class SendMaterialChangedNotification
@@ -22,8 +22,8 @@ class SendMaterialChangedNotification
         }
 
         $message = $event->action === 'updated'
-            ? 'Dosen telah memperbarui materi pada mata kuliah ' . $material->course->name . '.'
-            : 'Dosen telah mengunggah materi baru pada mata kuliah ' . $material->course->name . '.';
+            ? 'Dosen telah memperbarui materi pada mata kuliah '.$material->course->name.'.'
+            : 'Dosen telah mengunggah materi baru pada mata kuliah '.$material->course->name.'.';
 
         Notification::send($admins, new AdminActivityNotification(
             $event->action === 'updated' ? 'Materi diperbarui' : 'Materi baru diunggah',

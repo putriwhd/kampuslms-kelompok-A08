@@ -295,7 +295,7 @@ class AssignmentController extends Controller
                 ])
                 ->paginate(15, ['users.*'], 'submission_recap_page')
                 ->withQueryString()
-                ->through(function ($student) use ($assignment) {
+                ->through(function ($student) {
                     $submission = $student->submissions->first();
 
                     return [

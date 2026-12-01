@@ -39,12 +39,12 @@ class CourseController extends Controller
             'data' => CourseResource::collection($courses)->resolve($request),
             'meta' => [
                 'current_page' => $courses->currentPage(),
-                'last_page'    => $courses->lastPage(),
-                'total'        => $courses->total(),
+                'last_page' => $courses->lastPage(),
+                'total' => $courses->total(),
             ],
         ]);
     }
-    
+
     public function show(Request $request, $id)
     {
         $user = $request->user();
@@ -103,8 +103,8 @@ class CourseController extends Controller
             'data' => MaterialResource::collection($materials)->resolve($request),
             'meta' => [
                 'current_page' => $materials->currentPage(),
-                'last_page'    => $materials->lastPage(),
-                'total'        => $materials->total(),
+                'last_page' => $materials->lastPage(),
+                'total' => $materials->total(),
             ],
         ]);
     }
@@ -148,8 +148,8 @@ class CourseController extends Controller
             'data' => AssignmentResource::collection($assignments)->resolve($request),
             'meta' => [
                 'current_page' => $assignments->currentPage(),
-                'last_page'    => $assignments->lastPage(),
-                'total'        => $assignments->total(),
+                'last_page' => $assignments->lastPage(),
+                'total' => $assignments->total(),
             ],
         ]);
     }

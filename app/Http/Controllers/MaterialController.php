@@ -84,7 +84,7 @@ class MaterialController extends Controller
         MaterialChanged::dispatch($material, 'uploaded');
 
         return redirect()
-            ->route($user->role . '.courses.materials.index', [
+            ->route($user->role.'.courses.materials.index', [
                 'course' => $course,
                 'as' => $user->role,
             ])
@@ -178,7 +178,7 @@ class MaterialController extends Controller
         $role = $request->user()->role;
 
         return redirect()
-            ->route($role . '.courses.materials.index', [
+            ->route($role.'.courses.materials.index', [
                 'course' => $material->course,
                 'as' => $role,
             ])
@@ -196,7 +196,7 @@ class MaterialController extends Controller
         $material->delete();
 
         return redirect()
-            ->route($role . '.courses.materials.index', [
+            ->route($role.'.courses.materials.index', [
                 'course' => $course,
                 'as' => $role,
             ])

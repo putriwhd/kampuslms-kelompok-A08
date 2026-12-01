@@ -57,7 +57,7 @@ class Material extends Model
         $power = min((int) floor(log($bytes, 1024)), count($units) - 1);
         $value = $bytes / pow(1024, $power);
 
-        return number_format($value, 2) . ' ' . $units[$power];
+        return number_format($value, 2).' '.$units[$power];
     }
 
     public function course(): BelongsTo

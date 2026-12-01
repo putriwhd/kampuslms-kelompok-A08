@@ -17,7 +17,5 @@ class AssignmentPublished
      * Data yang dibawa: objek Assignment lengkap (relasi course
      * akan di-eager-load oleh Listener, bukan di sini).
      */
-    public function __construct(public Assignment $assignment)
-    {
-    }
+    public function __construct(public Assignment $assignment) {}
 }

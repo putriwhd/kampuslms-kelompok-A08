@@ -13,6 +13,5 @@ class MaterialChanged
     public function __construct(
         public Material $material,
         public string $action
-    ) {
-    }
+    ) {}
 }

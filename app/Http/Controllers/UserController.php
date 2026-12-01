@@ -50,7 +50,7 @@ class UserController extends Controller
         $this->ensureAdmin($request);
         $validated = $request->validated();
 
-        $user = new User();
+        $user = new User;
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
@@ -90,7 +90,7 @@ class UserController extends Controller
         $user->email = $validated['email'];
         $user->nim_nip = $validated['nim_nip'] ?? null;
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $user->password = $validated['password'];
         }
 

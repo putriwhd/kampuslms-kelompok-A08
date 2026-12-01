@@ -17,6 +17,7 @@ use App\Models\User;
  *   hanya dosen pengampu mata kuliah.
  *
  * Blade: @can('view', $grade),
+ *
  * @can('create', [\App\Models\Grade::class, $submission]),
  * @can('update', $grade), @can('delete', $grade), dan @can('manage', $grade).
  */

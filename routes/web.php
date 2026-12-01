@@ -263,11 +263,6 @@ Route::prefix('mahasiswa')
                 [AssignmentController::class, 'submitWeb']
             )->name('courses.assignments.submissions.store');
 
-            Route::post(
-                'assignments/{assignment}/submit',
-                [AssignmentController::class, 'submitWeb']
-            )->name('assignments.submit');
-
         });
     });
 
