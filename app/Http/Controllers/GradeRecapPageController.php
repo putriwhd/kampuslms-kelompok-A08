@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Grade;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -31,15 +32,11 @@ class GradeRecapPageController extends Controller
                             'score' => $submission?->grade?->score,
                         ];
                     });
-                    $scoredGrades = $grades->whereNotNull('score');
-
                     return [
                         'student_id' => $student->getKey(),
                         'student_name' => $student->name,
                         'grades' => $grades->keyBy('assignment_id'),
-                        'average_score' => $scoredGrades->isNotEmpty()
-                            ? round((float) $scoredGrades->avg('score'), 2)
-                            : null,
+                        'average_score' => Grade::averageScore($grades),
                     ];
                 });
 

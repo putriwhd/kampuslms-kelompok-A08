@@ -20,7 +20,10 @@ Dokumen ini merangkum kontrak endpoint REST API KampusLMS pada prefix global `/a
 | `401` | Tidak terautentikasi / token tidak valid | `{"message": "Tidak terautentikasi."}` |
 | `403` | Peran atau kepemilikan sumber daya tidak sesuai Policy | `{"message": "Anda tidak memiliki akses ke sumber daya ini."}` |
 | `404` | Data tidak ditemukan atau mata kuliah `draft` diakses mahasiswa | `{"message": "..."}` |
-| `422` | Validasi input gagal atau pengumpulan melewati tenggat | `{"message": "...", "errors": {"field": ["Pesan validasi Bahasa Indonesia."]}}` |
+| `422` | Validasi input gagal atau pengumpulan melewati tenggat | `{"message": "Data yang diberikan tidak valid.", "errors": {"field": ["Pesan untuk field tersebut."]}}` |
+| `429` | Batas permintaan pada endpoint ber-throttle terlampaui | Respons rate limit Laravel |
+
+Teks `message` umum untuk `422` berbahasa Indonesia. Pesan per-field menggunakan pesan khusus Bahasa Indonesia bila didefinisikan oleh request/controller; aturan tanpa pesan khusus masih menggunakan pesan validasi Laravel sesuai locale aplikasi.
 
 ---
 
@@ -31,7 +34,7 @@ Masuk ke sistem dan memperoleh token Sanctum.
 - **Autentikasi:** Publik (`throttle:5,1`)
 - **Body (JSON):**
   - `email` (`required|email`)
-  - `password` (`required|string`)
+  - `password` (`required`)
 - **Respons `200 OK`:**
   ```json
   {
@@ -82,6 +85,8 @@ Menampilkan detail mata kuliah beserta relasi `lecturer`, `materials`, dan `assi
 ### `DELETE /api/v1/courses/{id}`
 Menghapus mata kuliah.
 - **Otorisasi:** Middleware `role:admin` dan `CoursePolicy::delete`.
+- Penghapusan membersihkan berkas submission dan materi yang terkait sebelum menghapus data mata kuliah.
+- **Respons `204 No Content`.**
 
 ### `GET /api/v1/courses/{id}/materials`
 Menampilkan daftar materi pada mata kuliah terpaginasi (10 data/halaman).
@@ -106,11 +111,13 @@ Membuat materi baru pada mata kuliah tertentu.
   - `type` (`required|in:file,link`)
   - `external_url` (`required_if:type,link|nullable|url|max:255`)
 - **Respons `201 Created`:** `MaterialResource`.
+- Endpoint ini menerima JSON, bukan berkas multipart. Nilai `type=file` tidak mengunggah isi berkas atau mengisi `file_path`; unggah berkas materi melalui formulir web.
 
 ### `PUT|PATCH /api/v1/materials/{id}`
 Memperbarui materi.
 - **Otorisasi:** `role:admin,dosen` + `MaterialPolicy::update`.
 - **Respons `200 OK`:** `MaterialResource`.
+- Endpoint ini hanya memperbarui metadata; pengunggahan atau penggantian berkas dilakukan melalui formulir web.
 
 ### `DELETE /api/v1/materials/{id}`
 Menghapus materi.
@@ -166,6 +173,7 @@ Mengumpulkan berkas tugas oleh mahasiswa terdaftar.
   - `file` (`required|file|mimes:pdf,doc,docx|max:5120`)
   - `note` (`nullable|string|max:5000`)
 - **Respons:** `201 Created` (pengumpulan pertama) atau `200 OK` (pembaruan pengumpulan via API).
+- Rute web menolak pengumpulan kedua untuk mahasiswa yang sama, tetapi kedua rute API di atas memperbarui submission yang sudah ada.
 
 ### `GET /api/v1/submissions/{id}/download`
 Mengunduh berkas pengumpulan privat dari disk `local`.

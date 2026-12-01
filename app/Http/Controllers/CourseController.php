@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
@@ -252,9 +251,7 @@ class CourseController extends Controller
         foreach ($newStudentIds as $studentId) {
             $student = User::findOrFail($studentId);
 
-            $currentSks = $student->courses()
-                ->where('courses.status', 'active')
-                ->sum('courses.sks');
+            $currentSks = $student->activeCourseSks();
 
             if (
                 $course->status === 'active'
@@ -342,29 +339,7 @@ class CourseController extends Controller
     public function destroy(Request $request, Course $course)
     {
         Gate::authorize('delete', $course);
-
-        $course->assignments()->chunkById(100, function ($assignments): void {
-            foreach ($assignments as $assignment) {
-                $assignment->submissions()->chunkById(100, function ($submissions): void {
-                    $submissions->each->delete();
-                });
-            }
-        });
-
-        $course->materials()->chunkById(100, function ($materials): void {
-            foreach ($materials as $material) {
-                if (
-                    $material->file_path
-                    && Storage::disk('local')->exists($material->file_path)
-                ) {
-                    Storage::disk('local')->delete($material->file_path);
-                }
-            }
-        });
-
-        Storage::disk('local')->deleteDirectory("materials/{$course->id}");
-
-        $course->delete();
+        $course->deleteWithRelatedContent();
 
         $role = $this->selectedRole($request);
 

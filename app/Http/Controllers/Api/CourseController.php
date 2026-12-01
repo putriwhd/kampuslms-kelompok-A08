@@ -12,6 +12,16 @@ use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
+    public function destroy(int $id)
+    {
+        $course = Course::findOrFail($id);
+        Gate::authorize('delete', $course);
+
+        $course->deleteWithRelatedContent();
+
+        return response()->noContent();
+    }
+
     public function index(Request $request)
     {
         $user = $request->user();

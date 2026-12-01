@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
 
 class Grade extends Model
 {
@@ -24,6 +25,15 @@ class Grade extends Model
             'score' => 'decimal:2',
             'graded_at' => 'datetime',
         ];
+    }
+
+    public static function averageScore(Collection $grades): ?float
+    {
+        $scoredGrades = $grades->whereNotNull('score');
+
+        return $scoredGrades->isNotEmpty()
+            ? round((float) $scoredGrades->avg('score'), 2)
+            : null;
     }
 
     public function submission(): BelongsTo

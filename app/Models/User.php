@@ -65,6 +65,13 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    public function activeCourseSks(): int
+    {
+        return (int) $this->courses()
+            ->where('courses.status', 'active')
+            ->sum('courses.sks');
+    }
+
     public function submissions(): HasMany
     {
         return $this->hasMany(Submission::class);
