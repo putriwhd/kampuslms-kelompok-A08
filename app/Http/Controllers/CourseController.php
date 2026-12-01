@@ -222,6 +222,12 @@ class CourseController extends Controller
                     fn ($query) => $query->where('role', 'mahasiswa')
                 ),
             ],
+        ], [
+            'student_ids.array' => 'Daftar mahasiswa harus berupa larik data yang valid.',
+            'student_ids.*.required' => 'Data mahasiswa wajib dipilih.',
+            'student_ids.*.integer' => 'Format ID mahasiswa tidak valid.',
+            'student_ids.*.distinct' => 'Terdapat duplikasi mahasiswa pada pilihan kelas.',
+            'student_ids.*.exists' => 'Mahasiswa yang dipilih tidak terdaftar atau bukan mahasiswa.',
         ]);
 
         $studentIds = array_map('intval', $validated['student_ids'] ?? []);

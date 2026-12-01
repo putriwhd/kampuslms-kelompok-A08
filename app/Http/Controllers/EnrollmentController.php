@@ -101,7 +101,7 @@ class EnrollmentController extends Controller
         abort_unless($course->status === 'active', 400, 'Mata kuliah tidak aktif untuk pendaftaran.');
 
         if ($course->students()->whereKey($userId)->exists()) {
-            return back()->with('error', 'Anda sudah terdaftar di mata kuliah ini.');
+            return back()->with('error', 'Pendaftaran gagal diajukan karena Anda sudah terdaftar pada mata kuliah ini.');
         }
 
         $enrollmentRequest = EnrollmentRequest::query()
@@ -114,17 +114,17 @@ class EnrollmentController extends Controller
         }
 
         if ($enrollmentRequest?->status === 'approved') {
-            return back()->with('error', 'Anda sudah disetujui untuk mata kuliah ini.');
+            return back()->with('error', 'Pendaftaran gagal diajukan karena pengajuan Anda sudah disetujui.');
         }
 
         $currentStudentsCount = $course->students()->count();
         if ($currentStudentsCount >= self::MAX_CAPACITY) {
-            return back()->with('error', 'Kelas ini sudah penuh (kapasitas maksimal '.self::MAX_CAPACITY.' mahasiswa).');
+            return back()->with('error', 'Pendaftaran gagal diajukan karena kelas sudah penuh (kapasitas maksimal '.self::MAX_CAPACITY.' mahasiswa).');
         }
 
         $currentSks = $this->currentSks($user);
         if (($currentSks + $course->sks) > self::MAX_SKS) {
-            return back()->with('error', 'Pendaftaran ditolak karena total SKS Anda akan melebihi batas maksimal '.self::MAX_SKS.' SKS.');
+            return back()->with('error', 'Pendaftaran gagal diajukan karena total SKS Anda akan melebihi batas maksimal '.self::MAX_SKS.' SKS.');
         }
 
         if ($enrollmentRequest) {
@@ -143,7 +143,7 @@ class EnrollmentController extends Controller
         $enrollmentRequest->refresh();
         EnrollmentRequested::dispatch($enrollmentRequest);
 
-        return back()->with('success', 'Permintaan pendaftaran pada mata kuliah '.$course->name.' berhasil diajukan. Menunggu persetujuan dosen.');
+        return back()->with('success', 'Permintaan pendaftaran mata kuliah '.$course->name.' berhasil diajukan.');
     }
 
     /**
@@ -207,7 +207,7 @@ class EnrollmentController extends Controller
         $enrollmentRequest->refresh();
         EnrollmentApproved::dispatch($enrollmentRequest);
 
-        return back()->with('success', 'Mahasiswa '.$enrollmentRequest->student->name.' berhasil disetujui masuk ke kelas.');
+        return back()->with('success', 'Pendaftaran mahasiswa '.$enrollmentRequest->student->name.' berhasil disetujui.');
     }
 
     /**
@@ -217,6 +217,10 @@ class EnrollmentController extends Controller
     {
         $validated = $request->validate([
             'rejection_reason' => ['required', 'string', 'max:1000'],
+        ], [
+            'rejection_reason.required' => 'Alasan penolakan wajib diisi.',
+            'rejection_reason.string' => 'Alasan penolakan harus berupa teks.',
+            'rejection_reason.max' => 'Alasan penolakan maksimal 1000 karakter.',
         ]);
 
         $studentId = DB::transaction(function () use ($request, $enrollmentRequest, $validated) {
@@ -251,7 +255,7 @@ class EnrollmentController extends Controller
         User::query()->findOrFail($studentId)
             ->notify(new EnrollmentRejectedNotification($enrollmentRequest));
 
-        return back()->with('success', 'Permintaan pendaftaran mahasiswa '.$enrollmentRequest->student->name.' telah ditolak.');
+        return back()->with('success', 'Permintaan pendaftaran mahasiswa '.$enrollmentRequest->student->name.' berhasil ditolak.');
     }
 
     private function currentSks(User $student): int

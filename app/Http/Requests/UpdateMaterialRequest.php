@@ -56,8 +56,8 @@ class UpdateMaterialRequest extends FormRequest
             'file.required' => 'Berkas PDF, PPTX, atau DOCX maksimal 20 MB wajib diunggah untuk jenis berkas.',
             'file.mimes' => 'Format berkas harus berupa PDF, PPTX, atau DOCX.',
             'file.max' => 'Ukuran berkas materi tidak boleh melebihi 20 MB.',
-            'external_url.required_if' => 'URL wajib diisi untuk materi berbentuk link.',
-            'external_url.url' => 'Masukkan URL yang valid.',
+            'external_url.required_if' => 'Tautan eksternal wajib diisi jika jenis materi adalah tautan.',
+            'external_url.url' => 'Format tautan eksternal tidak valid.',
         ];
     }
 }

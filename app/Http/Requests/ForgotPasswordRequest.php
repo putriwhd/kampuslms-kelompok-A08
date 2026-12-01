@@ -17,4 +17,13 @@ class ForgotPasswordRequest extends FormRequest
             'email' => ['required', 'string', 'email'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.string' => 'Alamat email harus berupa teks.',
+            'email.email' => 'Format alamat email tidak valid.',
+        ];
+    }
 }
