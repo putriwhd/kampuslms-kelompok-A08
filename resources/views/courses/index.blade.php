@@ -193,7 +193,7 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="submit" class="btn-delete">
+                                            <button type="submit" class="danger-btn">
                                                 Hapus
                                             </button>
                                         </form>
