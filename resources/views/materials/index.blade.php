@@ -201,7 +201,7 @@
 
                                     <button
                                         type="submit"
-                                        class="material-action-btn material-action-danger"
+                                        class="danger-btn"
                                     >
                                         Hapus Materi
                                     </button>

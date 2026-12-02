@@ -199,7 +199,7 @@
 
                                             <button
                                                 type="submit"
-                                                class="user-action-btn user-action-delete"
+                                                class="danger-btn"
                                             >
                                                 Hapus
                                             </button>
