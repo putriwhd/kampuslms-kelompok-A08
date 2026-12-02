@@ -11,6 +11,7 @@ use App\Models\Submission;
 use App\Models\User;
 use App\Policies\MaterialPolicy;
 use App\Policies\SubmissionPolicy;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
@@ -29,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Carbon::setLocale(config('app.locale'));
+
         // Force HTTPS di production / Railway agar asset CSS & JS tidak terblokir Mixed Content
         if ($this->app->isProduction() || isset($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
             URL::forceScheme('https');
