@@ -2,7 +2,7 @@
     <x-slot:title>Halaman Tidak Ditemukan - KampusLMS</x-slot:title>
 
     <div class="error-page-wrapper">
-        <section class="error-page" aria-labelledby="not-found-title">
+        <section class="content-card error-page" aria-labelledby="not-found-title">
             <div class="error-page__icon" aria-hidden="true">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +52,7 @@
             </a>
 
             <p class="error-page__help">
-                Kode kesalahan: <strong>404 Not Found</strong>
+                Kode kesalahan: <strong>404 - Halaman Tidak Ditemukan</strong>
             </p>
         </section>
     </div>

@@ -143,11 +143,10 @@
             </div>
         @endforelse
 
-        {{-- PAGINATION --}}
         @if ($courses->hasPages())
             <nav class="mt-8 flex justify-center"
                  aria-label="Navigasi halaman rekap mata kuliah">
-                {{ $courses->links() }}
+                {{ $courses->links('vendor.pagination.kampuslms') }}
             </nav>
         @endif
     </section>

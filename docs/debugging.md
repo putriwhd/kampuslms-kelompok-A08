@@ -50,5 +50,22 @@ Dokumen ini merangkum 3 *bug* nyata yang pernah ditemui selama pengembangan Kamp
 3. **Penyebab Utama:** Waktu server berjalan menggunakan zona `UTC`, sementara jadwal tenggat tugas diinput dalam waktu lokal WITA (`Asia/Makassar`, `UTC+8`), menyebabkan selisih 8 jam pada perbandingan waktu pengumpulan tugas.
 
 ### 3. Perbaikan & Regression Test
-* **Perbaikan:** Menyelaraskan zona waktu aplikasi pada `config/app.php` menjadi `'timezone' => 'Asia/Makassar'` dan memastikan perbandingan batas waktu menggunakan instance `Carbon` yang konsisten.
+* **Perbaikan:** Menyelaraskan zona waktu aplikasi pada `config/app.php` menjadi `'timezone' => 'Asia/Jakarta'` dan memastikan perbandingan batas waktu menggunakan instance `Carbon` yang konsisten.
 * **Regression Test:** Ditutup oleh *regression test* `SubmissionBackendTest::test_server_lateness_calculation_and_deadline_rejection` serta `CriticalAccessControlTest::test_student_submission_after_deadline_is_rejected_when_allow_late_is_false` yang menguji batas waktu pengumpulan tepat sebelum dan sesudah tenggat.
+
+---
+
+## Bug 4: Halaman Kesalahan dan Rekap Pengumpulan Belum Konsisten (Minggu 15)
+
+### 1. Gejala
+* Halaman kesalahan khusus tersedia untuk kode 403 dan 404, tetapi belum tersedia untuk 419 dan 500.
+* Tabel rekap pengumpulan mahasiswa tidak menggunakan pembungkus gulir horizontal yang dipakai tabel lain. Beberapa halaman rekap juga masih menggunakan tampilan paginasi bawaan.
+
+### 2. Langkah Investigasi & Penyebab
+1. Memeriksa isi `resources/views/errors/` dan menemukan hanya halaman 403 dan 404.
+2. Memeriksa elemen tabel rekap pengumpulan serta deklarasi kelas pembungkus pada lembar gaya.
+3. **Penyebab Utama:** Tampilan khusus untuk kode 419 dan 500 belum dibuat; pembungkus tabel rekap tidak menggunakan kelas responsif yang sudah tersedia, dan pemanggilan paginasi tidak seluruhnya memakai komponen KampusLMS.
+
+### 3. Perbaikan & Regression Test
+* **Perbaikan:** Menambahkan halaman 419 dan 500 berbahasa Indonesia tanpa detail teknis, menautkan halaman kesalahan ke Dashboard, menggunakan pembungkus tabel responsif, dan menyeragamkan paginasi rekap.
+* **Regression Test:** `ForbiddenPageTest` memeriksa halaman 403, 404, serta hasil render halaman 419 dan 500. `php artisan test` memastikan seluruh pengujian aplikasi tetap lulus.

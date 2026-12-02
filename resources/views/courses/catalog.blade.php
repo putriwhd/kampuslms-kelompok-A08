@@ -461,7 +461,8 @@
                  style="grid-column:1 / -1; text-align:center; padding:48px 24px;">
 
                 <p style="font-size:1.1rem; color:#64748b;">
-                    Tidak ada mata kuliah aktif yang ditemukan.
+                    Belum ada mata kuliah aktif yang dapat ditampilkan. Silakan coba kembali nanti
+                    atau hubungi pengelola jika Anda seharusnya memiliki akses.
                 </p>
 
                 @if (request('search'))

@@ -77,7 +77,7 @@
                                                 </strong>
                                                 <small class="grade-recap-date">
                                                     @if ($assignment['graded_at'])
-                                                        Dinilai {{ $assignment['graded_at']->format('d M Y') }}
+                                                        Dinilai {{ $assignment['graded_at']->format('d M Y, H:i') }}
                                                     @else
                                                         Sudah dinilai
                                                     @endif
@@ -145,11 +145,10 @@
             </div>
         @endforelse
 
-        {{-- PAGINATION --}}
         @if ($courses->hasPages())
             <nav class="mt-8 flex justify-center"
                  aria-label="Navigasi halaman rekap mata kuliah">
-                {{ $courses->links() }}
+                {{ $courses->links('vendor.pagination.kampuslms') }}
             </nav>
         @endif
     </section>

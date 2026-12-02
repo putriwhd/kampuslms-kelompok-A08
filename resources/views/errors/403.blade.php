@@ -2,7 +2,7 @@
     <x-slot:title>Akses Ditolak - KampusLMS</x-slot:title>
 
     <div class="error-page-wrapper">
-        <section class="error-page" aria-labelledby="forbidden-title">
+        <section class="content-card error-page" aria-labelledby="forbidden-title">
             <div class="error-page__icon" aria-hidden="true">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +52,7 @@
             </a>
 
             <p class="error-page__help">
-                Kode kesalahan: <strong>403 Forbidden</strong>
+                Kode kesalahan: <strong>403 - Akses Ditolak</strong>
             </p>
         </section>
     </div>
