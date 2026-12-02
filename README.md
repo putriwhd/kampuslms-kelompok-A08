@@ -2,8 +2,8 @@
 
 Platform *Learning Management System* (LMS) berbasis web dan REST API yang dibangun dengan **Laravel 12** untuk mendukung pengelolaan mata kuliah, distribusi materi perkuliahan, penugasan, pengumpulan tugas, penilaian, serta notifikasi akademik bagi peran **Admin**, **Dosen**, dan **Mahasiswa**.
 
-**Tautan Aplikasi Live:** [https://kampuslms-kelompok-a08-production-66912567.up.railway.app](https://kampuslms-kelompok-a08-production-66912567.up.railway.app)  
-**Repositori GitHub:** [https://github.com/putriwhd/kampuslms-kelompok-A08](https://github.com/putriwhd/kampuslms-kelompok-A08)
+**Tautan Aplikasi Live:** [https://kampuslms-kelompok-a08-production-66912567.up.railway.app]
+**Repositori GitHub:** [https://github.com/putriwhd/kampuslms-kelompok-A08]
 
 ---
 
@@ -13,10 +13,10 @@ Pembagian kontribusi disusun secara jujur berdasarkan riwayat *commit* pada repo
 
 | Nama | NIM | Bagian yang dikerjakan |
 | :--- | :---: | :--- |
-| Putri Nurwahid (`putri` — 123 commit) | 10241063 | **Backend & Deployment Lead:** Autentikasi, otorisasi (`EnsureUserHasRole`, Policy), sistem notifikasi & antrean database (`queue:work`), fitur pendaftaran kelas mandiri (*self-enrollment*), konfigurasi Docker/Supervisor & deployment Railway, serta pengujian alur kritis dan penyeragaman backend. |
-| Syarifah Nazwa Aulia Hikmah (`syarifah-nazwa` / `Syarifah Nazwa Aulia Hikmah` / `Synzwaa` — 91 commit) | 10241069 | **Frontend:** Antarmuka dashboard & modul akademik, integrasi API Resources, pengujian tampilan perangkat seluler, serta penyusunan `docs/deployment.md`. |
-| Sarah Adelia Winata (`sarahadelia123` / `sarah adelia winata` — 55 commit) | 10241065 | **Backend:** Model Eloquent, API controller, Policy anti-IDOR, validasi tenggat waktu pengumpulan, serta audit keamanan produksi. |
-| Siti Fatimah (`21ftmah-gif` / `Fatim` — 149 commit) | 10241067 | **Frontend & Database:** Antarmuka dan alur CRUD Mata Kuliah & Pengguna, pengujian akun demo di server live, optimasi *query* database (anti-N+1 & pagination) & seeder, serta konfigurasi awal `Dockerfile`. |
+| Putri Nurwahid (`putri`) | 10241063 | **Backend & Deployment Lead:** Autentikasi, otorisasi (`EnsureUserHasRole`, Policy), sistem notifikasi & antrean database (`queue:work`), fitur pendaftaran kelas mandiri (*self-enrollment*), konfigurasi Docker/Supervisor & deployment Railway, serta pengujian alur kritis dan penyeragaman backend. |
+| Syarifah Nazwa Aulia Hikmah (`syarifah-nazwa` / `Syarifah Nazwa Aulia Hikmah` / `Synzwaa` ) | 10241069 | **Frontend:** Antarmuka dashboard & modul akademik, integrasi API Resources, pengujian tampilan perangkat seluler, serta penyusunan `docs/deployment.md`. |
+| Sarah Adelia Winata (`sarahadelia123` / `sarah adelia winata`) | 10241065 | **Backend:** Model Eloquent, API controller, Policy anti-IDOR, validasi tenggat waktu pengumpulan, serta audit keamanan produksi. |
+| Siti Fatimah (`21ftmah-gif` / `Fatim`) | 10241067 | **Frontend & Database:** Antarmuka dan alur CRUD Mata Kuliah & Pengguna, pengujian akun demo di server live, optimasi *query* database (anti-N+1 & pagination) & seeder, serta konfigurasi awal `Dockerfile`. |
 
 ---
 
