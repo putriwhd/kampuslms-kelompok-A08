@@ -115,28 +115,38 @@ Setelah deployment selesai, aplikasi diperiksa melalui URL produksi untuk memast
 
 ## 4. Skrip Deployment
 
-Berkas `deploy.sh` digunakan untuk membantu proses deployment ulang aplikasi pada lingkungan server.
+Isi aktual `deploy.sh`:
 
-Berdasarkan laporan Putri, skrip tersebut menjalankan beberapa proses, yaitu:
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-1. Mengaktifkan mode maintenance.
-2. Memperbarui kode dari repositori.
-3. Memasang dependensi PHP tanpa dependensi development.
-4. Menjalankan migrasi database.
-5. Membuat cache konfigurasi Laravel.
-6. Membuat cache route.
-7. Membuat cache tampilan Laravel.
-8. Meminta Laravel Queue Worker melakukan restart.
+# Run after the new application release is deployed and production environment
+# variables and database connectivity are configured. The script stops on error.
+# It can be invoked from any directory; commands run from the Laravel project root.
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
-Perintah untuk menjalankan skrip:
+# Apply database changes before rebuilding Laravel's cached configuration.
+php artisan migrate --force
+
+# Cache production configuration, routes, and compiled Blade views.
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# Ask any running queue workers to restart after their current job.
+php artisan queue:restart
+
+echo "Deployment tasks completed successfully."
+```
+
+Jalankan dari lingkungan produksi setelah rilis kode tersedia, variabel environment dikonfigurasi, dan koneksi database siap:
 
 ```bash
 bash deploy.sh
 ```
 
-Skrip dijalankan setelah konfigurasi database tersedia dan lingkungan deployment siap digunakan.
-
-**Catatan:** Isi kode lengkap `deploy.sh` perlu dicantumkan sesuai berkas aktual yang tersimpan di repositori. Pastikan skrip tersebut sudah diuji dan memiliki komentar pada tahapan penting sebelum dikumpulkan.
+Skrip menghentikan proses jika sebuah perintah gagal. Skrip menjalankan migrasi, membuat cache konfigurasi/route/view, lalu meminta queue worker untuk restart. Skrip ini **tidak** menarik kode dari Git, memasang dependensi, atau mengaktifkan mode maintenance.
 
 ## 5. Deployment Ulang
 
@@ -244,97 +254,18 @@ supervisorctl status
 
 Jika proses tidak berjalan, periksa konfigurasi Supervisor dan log proses terkait sebelum melakukan perbaikan.
 
-## 8. Kendala dan Penyelesaian Selama Deployment
+## 8. Temuan Deployment dan Status Penyelesaian
 
-Selama proses deployment KampusLMS, terdapat beberapa kendala yang ditemukan. Kendala tersebut berkaitan dengan proses build Docker, konfigurasi database, tampilan aplikasi, serta data dan notifikasi pengguna.
+Bagian ini merangkum kendala yang tercatat selama deployment beserta status terakhir yang didukung oleh pemeriksaan atau test. Tidak ada tindak lanjut terbuka yang dinyatakan selesai tanpa bukti.
 
-### 8.1 Proses Deployment Mengalami Kegagalan
-
-**Kendala:**
-
-Pada saat aplikasi akan di-deploy, proses deployment mengalami kegagalan berulang kali. Dockerfile sudah mengalami perubahan sebanyak tiga kali, tetapi ketika dilakukan redeployment, perubahan kode terbaru tetap belum diterapkan.
-
-Setelah diperiksa kembali, ditemukan bahwa konfigurasi atau bagian matriks yang dibutuhkan masih kosong sehingga proses deployment tidak berjalan sesuai harapan.
-
-**Penanganan:**
-
-Proses deployment kemudian disusun ulang dari awal dengan memulai kembali tahapan konfigurasi. Setiap langkah diperiksa kembali agar konfigurasi yang dibutuhkan tidak terlewat.
-
-**Hasil:** Aplikasi akhirnya berhasil di-deploy dan dapat diakses melalui URL produksi Railway.
-
-### 8.2 Database Belum Dibuat Sebelum Deployment
-
-**Kendala:**
-
-Pada percobaan deployment sebelumnya, proses deployment sudah dilakukan ketika database belum dibuat. Akibatnya, ketika ingin memeriksa database, layanan database belum tersedia.
-
-**Penanganan:**
-
-Proses konfigurasi dibuat ulang dari tahap awal. Kali ini, tahapan pembuatan database diperhatikan terlebih dahulu sebelum melanjutkan deployment aplikasi.
-
-Urutan konfigurasi diperiksa kembali agar aplikasi memiliki database yang tersedia dan dapat dihubungkan ketika dijalankan.
-
-**Hasil:** Aplikasi berhasil menggunakan MySQL Managed Database pada lingkungan Railway.
-
-### 8.3 Tampilan Aplikasi Tidak Sesuai dengan Tampilan Proyek
-
-**Kendala:**
-
-Setelah aplikasi berhasil di-deploy, tampilan web belum rapi dan antarmuka pengguna (UI) belum muncul sebagaimana tampilan pada proyek yang dikembangkan sebelumnya.
-
-**Penanganan:**
-
-Tampilan aplikasi perlu diperiksa kembali dengan mencocokkan konfigurasi frontend, aset CSS dan JavaScript, serta proses build frontend pada lingkungan produksi.
-
-### 8.4 Notifikasi Tugas untuk Mahasiswa Tidak Masuk
-
-**Kendala:**
-
-Notifikasi kepada mahasiswa ketika dosen memberikan tugas belum masuk sebagaimana yang diharapkan. Namun, ketika mahasiswa mengumpulkan tugas, notifikasi dapat masuk.
-
-**Penanganan dan tindak lanjut:**
-
-Perlu dilakukan pemeriksaan terhadap proses pembuatan notifikasi ketika dosen memberikan tugas, termasuk pemanggilan fungsi notifikasi, penerima notifikasi, dan proses penyimpanan notifikasi.
-
-Perlu dipastikan bahwa mekanisme notifikasi saat dosen memberikan tugas berjalan sebagaimana mekanisme notifikasi saat mahasiswa mengumpulkan tugas.
-
-### 8.5 Notifikasi Pendaftaran Mahasiswa Tidak Masuk
-
-**Kendala:**
-
-Pada proses pendaftaran mandiri oleh mahasiswa, notifikasi yang seharusnya diterima belum masuk.
-
-**Penanganan dan tindak lanjut:**
-
-Perlu dilakukan pemeriksaan terhadap proses pendaftaran mandiri dan pemanggilan notifikasi setelah mahasiswa berhasil mendaftar.
-
-Pemeriksaan juga perlu memastikan penerima notifikasi sudah sesuai dan proses penyimpanan notifikasi berjalan dengan benar.
-
-**Status:** Perbaikan belum dikonfirmasi dalam laporan yang diberikan.
-
-### 8.6 Jumlah Mahasiswa dan Data Pengguna Masih Kurang
-
-**Kendala:**
-
-Setelah aplikasi berhasil dijalankan, jumlah mahasiswa yang tersedia hanya dua orang. Data pengguna di database juga masih kurang sehingga belum sepenuhnya mencerminkan kebutuhan pengujian aplikasi.
-
-**Penanganan dan tindak lanjut:**
-
-Perlu dilakukan pemeriksaan terhadap data awal yang dimasukkan melalui seeder maupun data pengguna yang tersedia pada database produksi.
-
-Data pengguna dapat dilengkapi melalui proses pengelolaan data sesuai peran dan kebutuhan pengujian. Penambahan data harus dilakukan dengan tetap memperhatikan validitas dan keamanan data.
-
-
-### 8.7 Ringkasan Kendala Deployment
-
-| No. | Kendala | Penanganan atau tindak lanjut |
+| No. | Temuan | Penanganan dan status terakhir |
 |---|---|---|
-| 1 | Deployment gagal dan perubahan Dockerfile tidak diterapkan setelah redeploy | Menyusun ulang proses deployment dari awal dan memeriksa kembali konfigurasi |
-| 2 | Database belum dibuat ketika deployment dilakukan | Mengulang konfigurasi dari awal dengan memastikan database dibuat terlebih dahulu |
-| 3 | Tampilan aplikasi tidak rapi dan UI tidak muncul sesuai proyek | Memeriksa konfigurasi frontend serta proses build aset |
-| 4 | Notifikasi tugas dari dosen tidak masuk ke mahasiswa | Memeriksa proses pembuatan dan penyimpanan notifikasi |
-| 5 | Notifikasi pendaftaran mandiri mahasiswa tidak masuk | Memeriksa proses pendaftaran dan pemanggilan notifikasi |
-| 6 | Jumlah mahasiswa hanya dua orang dan data pengguna kurang | Memeriksa seeder dan melengkapi data pengguna sesuai kebutuhan |
+| 1 | Deployment awal gagal dan perubahan Dockerfile tidak langsung diterapkan setelah redeploy. | Konfigurasi deployment disusun ulang dan aplikasi kemudian berhasil berjalan pada Railway melalui HTTPS. |
+| 2 | Database belum tersedia pada percobaan deployment awal. | Layanan MySQL Managed Database dibuat dan digunakan oleh aplikasi produksi. |
+| 3 | Aset/tampilan frontend belum sesuai pada percobaan awal. | Aset frontend dibangun pada image deployment; aplikasi live dan skenario perangkat mobile tercatat berhasil pada bagian 11. |
+| 4 | Notifikasi tugas/nilai dan waktu relatif notifikasi pernah bermasalah. | Alur notifikasi tugas dan nilai lulus pada pengujian integrasi produksi di [docs/integrasi.md](integrasi.md). Worker tercatat `RUNNING` pada pemeriksaan Supervisor. Teks waktu relatif yang sebelumnya berbahasa Inggris diperbaiki dengan `APP_LOCALE=id`, `APP_FALLBACK_LOCALE=id`, dan locale Carbon `id`; pengaturan locale memperbaiki bahasa, bukan mekanisme pengiriman. |
+| 5 | Notifikasi permintaan pendaftaran mandiri pernah dilaporkan tidak masuk. | `SelfEnrollmentTest` memverifikasi notifikasi kepada dosen pengampu pada suite otomatis. Pemeriksaan produksi terpisah untuk transaksi notifikasi pendaftaran tidak tercatat; karena itu statusnya tidak diklaim sebagai uji produksi. |
+| 6 | Data pengguna demo awal belum mencukupi untuk uji kelas besar. | Skenario integrasi produksi menggunakan kelas uji dengan 22 mahasiswa terdaftar; jumlah tersebut khusus untuk skenario uji dan bukan klaim jumlah seluruh pengguna produksi. |
 
 ## 9. Pemeriksaan Keamanan Produksi
 
@@ -447,12 +378,12 @@ Pengujian otorisasi pada server produksi awalnya belum berhasil dilakukan karena
 
 Setelah penyesuaian seeder akun demo dan data relasi pendaftaran mata kuliah (course_user) pada server produksi Railway, pengujian otorisasi API dijalankan ulang langsung terhadap endpoint produksi menggunakan perintah:
 
-API_BASE_URL="[https://kampuslms-kelompok-a08-production-66912567.up.railway.app/api/v1]" bash scripts/test-authz.sh
+API_BASE_URL="https://kampuslms-kelompok-a08-production-66912567.up.railway.app/api/v1" bash scripts/test-authz.sh
 
 ### Keluaran sesungguhnya pada terminal produksi:
 
 ```
-$ API_BASE_URL="[https://kampuslms-kelompok-a08-production-66912567.up.railway.app/api/v1](https://kampuslms-kelompok-a08-production-66912567.up.railway.app/api/v1)" bash scripts/test-authz.sh
+$ API_BASE_URL="https://kampuslms-kelompok-a08-production-66912567.up.railway.app/api/v1" bash scripts/test-authz.sh
 PASS Daftar course tanpa token ditolak: HTTP 401
 PASS Admin dapat melihat daftar seluruh course: HTTP 200
 PASS Admin dapat membuat tugas melalui API: HTTP 201
@@ -588,11 +519,11 @@ Pengujian melalui perangkat HP dilakukan oleh anggota kelompok untuk memastikan 
 
 | No. | Skenario | Hasil |
 |---|---|---|
-| 1 | Membuka URL produksi melalui HP | [Berhasil] |
-| 2 | Memastikan halaman utama dapat ditampilkan | [Berhasil] |
-| 3 | Melakukan login menggunakan akun demo | [Berhasil] |
-| 4 | Membuka menu dan fitur aplikasi | [Berhasil] |
-| 5 | Memastikan tampilan dapat digunakan melalui HP | [Berhasil] |
+| 1 | Membuka URL produksi melalui HP | Berhasil |
+| 2 | Memastikan halaman utama dapat ditampilkan | Berhasil |
+| 3 | Melakukan login menggunakan akun demo | Berhasil |
+| 4 | Membuka menu dan fitur aplikasi | Berhasil |
+| 5 | Memastikan tampilan dapat digunakan melalui HP | Berhasil |
 
 ### 11.3 Bukti Pengujian
 
@@ -620,9 +551,9 @@ Hasil pemeriksaan menunjukkan bahwa:
 1. Aplikasi berhasil berjalan pada lingkungan Railway menggunakan Docker, PHP 8.4, Apache, dan MySQL Managed Database.
 2. Apache dan Laravel Queue Worker berhasil berjalan secara bersamaan melalui Supervisor.
 3. Pemeriksaan tiga path berkas sensitif menghasilkan HTTP 404 Not Found.
-4. Pengujian otorisasi API berhasil pada lingkungan lokal, tetapi belum berhasil diverifikasi pada server produksi.
+4. Pengujian otorisasi API berhasil pada lingkungan lokal dan pada server produksi; seluruh 20 pengecekan produksi berstatus **PASS**.
 5. Pengujian akun demo Admin, Dosen, dan Mahasiswa berhasil dilakukan pada server live.
-6. Selama deployment ditemukan beberapa kendala, seperti kegagalan build Docker, urutan pembuatan database, tampilan aplikasi yang belum sesuai, notifikasi yang belum berjalan pada beberapa proses, serta data pengguna yang masih kurang.
-7. Pengujian melalui perangkat HP masih perlu dilengkapi dengan hasil aktual dan bukti tangkapan layar.
+6. Kendala awal deployment, database, aset, dan data uji dicatat bersama status penanganannya pada bagian 8. Notifikasi tugas/nilai telah diverifikasi pada uji integrasi produksi; locale notifikasi telah diselaraskan ke Bahasa Indonesia.
+7. Pengujian melalui perangkat HP tercatat berhasil pada skenario di bagian 11 dan dilengkapi tangkapan layar.
 
-Secara keseluruhan, aplikasi KampusLMS telah berhasil dipublikasikan dan akun demo untuk ketiga peran dapat digunakan. Namun, pemeriksaan keamanan produksi, perbaikan notifikasi, penyesuaian data pengguna, tampilan aplikasi, serta dokumentasi pengujian mobile masih perlu ditindaklanjuti.
+Secara keseluruhan, aplikasi KampusLMS telah berhasil dipublikasikan dan dapat diakses menggunakan HTTPS. Pemeriksaan keamanan, pengujian otorisasi produksi, skenario integrasi lintas peran, dan pengujian akun demo tercatat berhasil sesuai cakupan yang dijelaskan pada dokumen ini. Catatan keterbatasan yang belum diuji secara khusus tetap dinyatakan sebagai batas bukti, bukan sebagai tindak lanjut yang dianggap selesai.

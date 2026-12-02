@@ -36,6 +36,7 @@ class GradeRecapController extends Controller
                         'graded_at' => $submission?->grade?->graded_at,
                     ];
                 });
+
                 return [
                     'student_id' => $student->getKey(),
                     'student_name' => $student->name,

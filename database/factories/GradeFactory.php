@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Grade;
 use App\Models\Submission;
 use App\Models\User;
-use App\Models\Grade;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

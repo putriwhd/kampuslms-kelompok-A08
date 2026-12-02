@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Course;
-use App\Models\User;
 use App\Models\Material;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

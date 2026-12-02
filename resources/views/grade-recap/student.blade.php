@@ -77,7 +77,7 @@
                                                 </strong>
                                                 <small class="grade-recap-date">
                                                     @if ($assignment['graded_at'])
-                                                        Dinilai {{ $assignment['graded_at']->format('d M Y, H:i') }}
+                                                        Dinilai {{ $assignment['graded_at']->translatedFormat('d M Y, H:i') }}
                                                     @else
                                                         Sudah dinilai
                                                     @endif

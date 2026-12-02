@@ -119,7 +119,7 @@
                     Tanggal Terdaftar
                 </dt>
                 <dd class="user-detail-value">
-                    {{ $user->created_at?->format('d M Y, H:i') ?? '-' }}
+                    {{ $user->created_at?->translatedFormat('d M Y, H:i') ?? '-' }}
                 </dd>
             </div>
         </dl>

@@ -28,7 +28,7 @@
         <div class="assignment-detail-info">
             <div class="assignment-info-item">
                 <span>Batas Pengumpulan</span>
-                <strong>{{ $assignment->due_at?->format('d M Y, H:i') ?? '—' }}</strong>
+                <strong>{{ $assignment->due_at?->translatedFormat('d M Y, H:i') ?? '—' }}</strong>
             </div>
             <div class="assignment-info-item">
                 <span>Nilai Maksimal</span>
@@ -120,7 +120,7 @@
                                 <td>
                                     @if ($submission)
                                         <span>Sudah mengumpulkan</span>
-                                        <small>{{ $submission->submitted_at?->format('d M Y, H:i') ?? '—' }}</small>
+                                        <small>{{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? '—' }}</small>
                                         <small>{{ $submission->is_late ? 'Terlambat' : 'Tepat waktu' }}</small>
                                     @else
                                         Belum mengumpulkan
@@ -218,7 +218,7 @@
                         </div>
                         <div>
                             <dt>Waktu Pengumpulan</dt>
-                            <dd>{{ $ownSubmission->submitted_at?->format('d M Y, H:i') ?? '—' }}</dd>
+                            <dd>{{ $ownSubmission->submitted_at?->translatedFormat('d M Y, H:i') ?? '—' }}</dd>
                         </div>
                         <div>
                             <dt>Status</dt>

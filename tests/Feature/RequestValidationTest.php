@@ -32,12 +32,12 @@ class RequestValidationTest extends TestCase
 
             $route = new Route(
                 'PUT',
-                'dummy/{' . $paramName . '}',
+                'dummy/{'.$paramName.'}',
                 []
             );
 
             $route->bind(
-                Request::create('/dummy/' . $idValue, 'PUT')
+                Request::create('/dummy/'.$idValue, 'PUT')
             );
 
             $route->setParameter($paramName, $routeEntity);
@@ -60,7 +60,7 @@ class RequestValidationTest extends TestCase
     {
         $lecturer = User::factory()->dosen()->create();
 
-        $validator = $this->validateRequest(new StoreCourseRequest(), [
+        $validator = $this->validateRequest(new StoreCourseRequest, [
             'code' => 'CS101',
             'name' => 'Algoritma & Struktur Data',
             'description' => 'Mata kuliah dasar algoritma.',
@@ -81,7 +81,7 @@ class RequestValidationTest extends TestCase
             'lecturer_id' => $lecturer->id,
         ]);
 
-        $validator = $this->validateRequest(new StoreCourseRequest(), [
+        $validator = $this->validateRequest(new StoreCourseRequest, [
             'code' => 'CS101',
             'name' => 'Pemrograman Baru',
             'sks' => 3,
@@ -101,8 +101,8 @@ class RequestValidationTest extends TestCase
         $lecturer = User::factory()->dosen()->create();
 
         foreach ([0, 7] as $sks) {
-            $validator = $this->validateRequest(new StoreCourseRequest(), [
-                'code' => 'CS' . (100 + $sks),
+            $validator = $this->validateRequest(new StoreCourseRequest, [
+                'code' => 'CS'.(100 + $sks),
                 'name' => 'Mata Kuliah',
                 'sks' => $sks,
                 'lecturer_id' => $lecturer->id,
@@ -121,7 +121,7 @@ class RequestValidationTest extends TestCase
     {
         $student = User::factory()->mahasiswa()->create();
 
-        $validator = $this->validateRequest(new StoreCourseRequest(), [
+        $validator = $this->validateRequest(new StoreCourseRequest, [
             'code' => 'CS104',
             'name' => 'Basis Data',
             'sks' => 3,
@@ -140,7 +140,7 @@ class RequestValidationTest extends TestCase
     {
         $lecturer = User::factory()->dosen()->create();
 
-        $validator = $this->validateRequest(new StoreCourseRequest(), [
+        $validator = $this->validateRequest(new StoreCourseRequest, [
             'code' => 'CS105',
             'name' => 'Jaringan Komputer',
             'sks' => 3,
@@ -163,7 +163,7 @@ class RequestValidationTest extends TestCase
             'lecturer_id' => $lecturer->id,
         ]);
 
-        $validator = $this->validateRequest(new UpdateCourseRequest(), [
+        $validator = $this->validateRequest(new UpdateCourseRequest, [
             'code' => 'CS201',
             'name' => 'Nama Kursus Baru',
             'sks' => 4,
@@ -188,7 +188,7 @@ class RequestValidationTest extends TestCase
             'lecturer_id' => $lecturer->id,
         ]);
 
-        $validator = $this->validateRequest(new UpdateCourseRequest(), [
+        $validator = $this->validateRequest(new UpdateCourseRequest, [
             'code' => 'CS201',
             'name' => 'Course B mencoba pakai kode Course A',
             'sks' => 3,
@@ -205,7 +205,7 @@ class RequestValidationTest extends TestCase
 
     public function test_user_store_request_passes_with_valid_data(): void
     {
-        $validator = $this->validateRequest(new UserStoreRequest(), [
+        $validator = $this->validateRequest(new UserStoreRequest, [
             'name' => 'Budi Santoso',
             'email' => 'budi.santoso@kampuslms.test',
             'nim_nip' => 'MHS2026001',
@@ -218,7 +218,7 @@ class RequestValidationTest extends TestCase
 
     public function test_user_store_request_fails_if_required_fields_are_missing(): void
     {
-        $validator = $this->validateRequest(new UserStoreRequest(), []);
+        $validator = $this->validateRequest(new UserStoreRequest, []);
 
         $this->assertTrue($validator->fails());
         $this->assertContains('Nama pengguna wajib diisi.', $validator->errors()->get('name'));
@@ -234,7 +234,7 @@ class RequestValidationTest extends TestCase
             'nim_nip' => 'NIM99999',
         ]);
 
-        $validator = $this->validateRequest(new UserStoreRequest(), [
+        $validator = $this->validateRequest(new UserStoreRequest, [
             'name' => 'User Baru',
             'email' => 'terdaftar@kampuslms.test',
             'nim_nip' => 'NIM99999',
@@ -255,7 +255,7 @@ class RequestValidationTest extends TestCase
 
     public function test_user_store_request_fails_if_password_is_less_than_6_characters(): void
     {
-        $validator = $this->validateRequest(new UserStoreRequest(), [
+        $validator = $this->validateRequest(new UserStoreRequest, [
             'name' => 'Pengguna Pendek',
             'email' => 'pendek@kampuslms.test',
             'password' => '12345',
@@ -271,7 +271,7 @@ class RequestValidationTest extends TestCase
 
     public function test_user_store_request_fails_if_role_is_invalid(): void
     {
-        $validator = $this->validateRequest(new UserStoreRequest(), [
+        $validator = $this->validateRequest(new UserStoreRequest, [
             'name' => 'Role Liar',
             'email' => 'roleliar@kampuslms.test',
             'password' => 'validpassword',
@@ -292,7 +292,7 @@ class RequestValidationTest extends TestCase
             'nim_nip' => 'NIM88888',
         ]);
 
-        $validator = $this->validateRequest(new UserUpdateRequest(), [
+        $validator = $this->validateRequest(new UserUpdateRequest, [
             'name' => 'Nama Baru Pengguna',
             'email' => 'user.tetap@kampuslms.test',
             'nim_nip' => 'NIM88888',
@@ -314,7 +314,7 @@ class RequestValidationTest extends TestCase
             'nim_nip' => 'NIMB222',
         ]);
 
-        $validator = $this->validateRequest(new UserUpdateRequest(), [
+        $validator = $this->validateRequest(new UserUpdateRequest, [
             'name' => 'User B coba pakai punya User A',
             'email' => 'user.a@kampuslms.test',
             'nim_nip' => 'NIMA111',
@@ -336,7 +336,7 @@ class RequestValidationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $validator = $this->validateRequest(new UserUpdateRequest(), [
+        $validator = $this->validateRequest(new UserUpdateRequest, [
             'name' => 'Update Tanpa Password',
             'email' => 'update.nopass@kampuslms.test',
             'password' => null,
@@ -350,7 +350,7 @@ class RequestValidationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $validator = $this->validateRequest(new UserUpdateRequest(), [
+        $validator = $this->validateRequest(new UserUpdateRequest, [
             'name' => 'Update Password Pendek',
             'email' => 'update.shortpass@kampuslms.test',
             'password' => 'abc',
@@ -378,13 +378,13 @@ class RequestValidationTest extends TestCase
 
         $this->assertTrue($storeRequest->authorize());
 
-        $updateRequest = UpdateCourseRequest::create('/courses/' . $course->id, 'PUT');
+        $updateRequest = UpdateCourseRequest::create('/courses/'.$course->id, 'PUT');
         $updateRequest->setContainer($this->app);
         $updateRequest->setRedirector($this->app['redirect']);
         $updateRequest->setUserResolver(fn () => $admin);
 
         $route = new Route('PUT', 'courses/{course}', []);
-        $route->bind(Request::create('/courses/' . $course->id, 'PUT'));
+        $route->bind(Request::create('/courses/'.$course->id, 'PUT'));
         $route->setParameter('course', $course);
         $updateRequest->setRouteResolver(fn () => $route);
 
@@ -393,11 +393,11 @@ class RequestValidationTest extends TestCase
 
     public function test_user_update_request_denies_unauthenticated_access(): void
     {
-        $this->assertFalse((new UserUpdateRequest())->authorize());
+        $this->assertFalse((new UserUpdateRequest)->authorize());
     }
 
     public function test_user_store_request_denies_unauthenticated_access(): void
     {
-        $this->assertFalse((new UserStoreRequest())->authorize());
+        $this->assertFalse((new UserStoreRequest)->authorize());
     }
 }

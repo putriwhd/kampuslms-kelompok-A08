@@ -6,13 +6,13 @@ Angka berikut dibaca dari pasangan screenshot di `docs/Hasil Optimasi/`. Ini ada
 
 | Halaman (role dosen) | Sebelum: query / waktu | Sesudah: query / waktu | Bukti sebelum → sesudah |
 |---|---:|---:|---|
-| Daftar mata kuliah | 9 / 125 ms | 8 / 95,13 ms | `DaftarMatkul1.png` → `DaftarMatku2.png` |
-| Detail mata kuliah | 10 / 136 ms | 11 / 195 ms | `DetailMatkul1.png` → `DetailMatkul2.png` |
-| Daftar materi | 8 / 116 ms | 8 / 122 ms | `DetailMateri1.png` → `DetailMateri2.png` |
-| Rekap nilai dosen | 51 / 411 ms | 10 / 176 ms | `RecapNilai1.png` → `RecapNilai2.png` |
-| Detail tugas | 21 / 192 ms | 18 / 162 ms | `RecapPengumpulanTugas1.png` → `RecapPengumpulanTugas2.png` |
+| Daftar mata kuliah | 9 / 125 ms | 8 / 95,13 ms | [DaftarMatkul1.png](Hasil%20Optimasi/DaftarMatkul1.png) → [DaftarMatku2.png](Hasil%20Optimasi/DaftarMatku2.png) |
+| Detail mata kuliah | 10 / 136 ms | 11 / 195 ms | [DetailMatkul1.png](Hasil%20Optimasi/DetailMatkul1.png) → [DetailMatkul2.png](Hasil%20Optimasi/DetailMatkul2.png) |
+| Daftar materi | 8 / 116 ms | 8 / 122 ms | [DetailMateri1.png](Hasil%20Optimasi/DetailMateri1.png) → [DetailMateri2.png](Hasil%20Optimasi/DetailMateri2.png) |
+| Rekap nilai dosen | 51 / 411 ms | 10 / 176 ms | [RecapNilai1.png](Hasil%20Optimasi/RecapNilai1.png) → [RecapNilai2.png](Hasil%20Optimasi/RecapNilai2.png) |
+| Detail tugas | 21 / 192 ms | 18 / 162 ms | [RecapPengumpulanTugas1.png](Hasil%20Optimasi/RecapPengumpulanTugas1.png) → [RecapPengumpulanTugas2.png](Hasil%20Optimasi/RecapPengumpulanTugas2.png) |
 
-Kelima pengukuran sesudah berada pada 8–18 query; detail tugas menunjukkan 18 query. Pasangan detail mata kuliah, daftar materi, dan detail tugas juga menunjukkan waktu sesudah yang lebih tinggi daripada sebelum; hasil satu kali ini tidak cukup untuk menyimpulkan regresi atau peningkatan waktu. Ulangi benchmark dengan dataset dan kondisi cache yang sama sebelum membuat kesimpulan waktu respons. Screenshot tidak menampilkan angka konsumsi memori yang dapat dicatat.
+Angka pada tabel merupakan hasil yang tercatat pada screenshot masing-masing, dengan satu request untuk setiap kondisi. Jumlah query sesudah optimasi adalah 8–18; detail tugas memiliki 18 query dan belum memenuhi target kurang dari 15 query yang dipakai oleh beberapa test terpilih. Waktu pada screenshot sesudah optimasi untuk detail mata kuliah, daftar materi, dan detail tugas lebih tinggi daripada sebelum optimasi. Karena pengukuran ini hanya satu request dan kondisi dataset/cache tidak dibuktikan identik, angka tersebut dilaporkan sebagai hasil observasi, bukan sebagai kesimpulan statistik tentang regresi atau peningkatan performa. Screenshot tidak mencatat penggunaan memori.
 
 ## 2. Cakupan Uji Anggaran Query
 
@@ -30,7 +30,7 @@ Untuk benchmark waktu yang dapat dibandingkan, gunakan database dan jumlah data 
 
 ### N+1 Guard dengan `preventLazyLoading()`
 
-[AppServiceProvider.php](/C:/Proweb/kampuslms-kelompok-A08/app/Providers/AppServiceProvider.php) mengaktifkan guard berikut:
+[AppServiceProvider.php](../app/Providers/AppServiceProvider.php) mengaktifkan guard berikut:
 
 ```php
 Model::preventLazyLoading(! $this->app->isProduction());
@@ -53,7 +53,7 @@ Guard ini hanya pengaman saat pengembangan dan tidak otomatis mengurangi query.
 
 Eager loading digunakan agar relasi diambil dalam satu atau beberapa query batch, bukan satu query per baris.
 
-Pada [GradeRecapPageController.php](/C:/Proweb/kampuslms-kelompok-A08/app/Http/Controllers/GradeRecapPageController.php), data rekap nilai dosen dimuat dengan:
+Pada [GradeRecapPageController.php](../app/Http/Controllers/GradeRecapPageController.php), data rekap nilai dosen dimuat dengan:
 
 ```php
 ->with([
@@ -79,7 +79,7 @@ Rekap nilai mahasiswa juga membatasi dan memuat relasi tugas, submission milik p
 ])
 ```
 
-Pada [AssignmentController.php](/C:/Proweb/kampuslms-kelompok-A08/app/Http/Controllers/AssignmentController.php), pengumpulan tugas memuat mahasiswa beserta submission tugas yang ditentukan:
+Pada [AssignmentController.php](../app/Http/Controllers/AssignmentController.php), pengumpulan tugas memuat mahasiswa beserta submission tugas yang ditentukan:
 
 ```php
 $course->students()->with([
@@ -92,7 +92,7 @@ Anggaran query untuk halaman detail dan rekap pengumpulan tugas diuji terpisah d
 
 ## 4. Penjelasan Indeks Database
 
-Indeks tambahan didefinisikan pada [2026_11_02_000000_add_performance_indexes_table.php](/C:/Proweb/kampuslms-kelompok-A08/database/migrations/2026_11_02_000000_add_performance_indexes_table.php).
+Indeks tambahan didefinisikan pada [2026_11_02_000000_add_performance_indexes_table.php](../database/migrations/2026_11_02_000000_add_performance_indexes_table.php).
 
 | Tabel | Kolom Indeks | Query Pemicu |
 |---|---|---|
@@ -133,7 +133,7 @@ Indeks mempercepat penyelesaian query database, tetapi tidak mengurangi jumlah q
 
 ### Data yang Di-cache
 
-[DashboardController.php](/C:/Proweb/kampuslms-kelompok-A08/app/Http/Controllers/DashboardController.php) memakai `Cache::remember()` untuk statistik dashboard:
+[DashboardController.php](../app/Http/Controllers/DashboardController.php) memakai `Cache::remember()` untuk statistik dashboard:
 
 ```php
 Cache::remember(
@@ -153,7 +153,7 @@ Data dashboard yang disimpan dalam cache meliputi:
 
 Key cache dipisahkan berdasarkan versi dan pengguna atau scope, misalnya `dosen:{user_id}` dan `mahasiswa:{user_id}`. TTL cache adalah sepuluh menit.
 
-[AppServiceProvider.php](/C:/Proweb/kampuslms-kelompok-A08/app/Providers/AppServiceProvider.php) meningkatkan versi dashboard ketika model `User`, `Course`, `EnrollmentRequest`, `Material`, `Assignment`, `Submission`, atau `Grade` disimpan atau dihapus. Alur enrollment yang mengubah pivot juga memanggil invalidasi dashboard secara eksplisit. Perubahan versi membuat key cache lama tidak digunakan lagi; entri lama kedaluwarsa setelah TTL sepuluh menit.
+[AppServiceProvider.php](../app/Providers/AppServiceProvider.php) meningkatkan versi dashboard ketika model `User`, `Course`, `EnrollmentRequest`, `Material`, `Assignment`, `Submission`, atau `Grade` disimpan atau dihapus. Alur enrollment yang mengubah pivot juga memanggil invalidasi dashboard secara eksplisit. Perubahan versi membuat key cache lama tidak digunakan lagi; entri lama kedaluwarsa setelah TTL sepuluh menit.
 
 Data agregat dashboard cocok untuk cache karena perbedaan beberapa menit masih dapat diterima dan query agregat dapat memakan biaya lebih tinggi jika dijalankan setiap pembukaan halaman.
 
@@ -191,4 +191,4 @@ php artisan test
 
 Jalankan kembali perintah tersebut setelah perubahan backend untuk memastikan seluruh feature test, termasuk anggaran query dan lazy-loading guard, tetap lulus. Hasil pengujian pada dokumentasi harus diperbarui sesuai output aktual, bukan dianggap sebagai jaminan hasil benchmark produksi.
 
-Validasi terakhir setelah perubahan ini: **120 test passed (840 assertions)**. Jumlah tersebut mencakup 119 test yang sudah ada dan satu test regresi untuk penghapusan mata kuliah melalui API.
+Validasi terakhir: **121 test passed (844 assertions)**. Hasil ini mencakup test render halaman error kustom 404, 419, dan 500.

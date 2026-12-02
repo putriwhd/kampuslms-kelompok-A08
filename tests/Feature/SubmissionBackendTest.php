@@ -49,14 +49,14 @@ class SubmissionBackendTest extends TestCase
         $assignment = Assignment::factory()->for($course)->create();
 
         // 1. Missing file fails
-        $validatorMissing = $this->validateRequest(new StoreSubmissionRequest(), [
+        $validatorMissing = $this->validateRequest(new StoreSubmissionRequest, [
             'assignment_id' => $assignment->id,
         ]);
         $this->assertTrue($validatorMissing->fails());
         $this->assertArrayHasKey('file', $validatorMissing->errors()->toArray());
 
         // 2. Disallowed extension (e.g., txt or png) fails
-        $validatorInvalidMime = $this->validateRequest(new StoreSubmissionRequest(), [
+        $validatorInvalidMime = $this->validateRequest(new StoreSubmissionRequest, [
             'assignment_id' => $assignment->id,
             'file' => UploadedFile::fake()->create('report.txt', 100, 'text/plain'),
         ]);
@@ -64,7 +64,7 @@ class SubmissionBackendTest extends TestCase
         $this->assertArrayHasKey('file', $validatorInvalidMime->errors()->toArray());
 
         // 3. Exceeds max 5MB (5120 KB) fails (e.g., 5121 KB)
-        $validatorTooLarge = $this->validateRequest(new StoreSubmissionRequest(), [
+        $validatorTooLarge = $this->validateRequest(new StoreSubmissionRequest, [
             'assignment_id' => $assignment->id,
             'file' => UploadedFile::fake()->create('large.pdf', 5121, 'application/pdf'),
         ]);
@@ -72,21 +72,21 @@ class SubmissionBackendTest extends TestCase
         $this->assertArrayHasKey('file', $validatorTooLarge->errors()->toArray());
 
         // 4. Valid PDF under 5MB passes
-        $validatorPdf = $this->validateRequest(new StoreSubmissionRequest(), [
+        $validatorPdf = $this->validateRequest(new StoreSubmissionRequest, [
             'assignment_id' => $assignment->id,
             'file' => UploadedFile::fake()->create('tugas.pdf', 2048, 'application/pdf'),
         ]);
         $this->assertTrue($validatorPdf->passes());
 
         // 5. Valid DOC passes
-        $validatorDoc = $this->validateRequest(new StoreSubmissionRequest(), [
+        $validatorDoc = $this->validateRequest(new StoreSubmissionRequest, [
             'assignment_id' => $assignment->id,
             'file' => UploadedFile::fake()->create('tugas.doc', 1024, 'application/msword'),
         ]);
         $this->assertTrue($validatorDoc->passes());
 
         // 6. Valid DOCX passes
-        $validatorDocx = $this->validateRequest(new StoreSubmissionRequest(), [
+        $validatorDocx = $this->validateRequest(new StoreSubmissionRequest, [
             'assignment_id' => $assignment->id,
             'file' => UploadedFile::fake()->create('tugas.docx', 1024, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
         ]);
@@ -94,7 +94,7 @@ class SubmissionBackendTest extends TestCase
 
         // 7. Route ID parameter satisfies assignment_id requirement
         $validatorRoute = $this->validateRequest(
-            new StoreSubmissionRequest(),
+            new StoreSubmissionRequest,
             ['file' => UploadedFile::fake()->create('tugas.pdf', 100, 'application/pdf')],
             $assignment->id
         );
@@ -107,18 +107,18 @@ class SubmissionBackendTest extends TestCase
         $lecturer = User::factory()->dosen()->create();
         $admin = User::factory()->admin()->create();
 
-        $reqGuest = new StoreSubmissionRequest();
+        $reqGuest = new StoreSubmissionRequest;
         $this->assertFalse($reqGuest->authorize());
 
-        $reqStudent = new StoreSubmissionRequest();
+        $reqStudent = new StoreSubmissionRequest;
         $reqStudent->setUserResolver(fn () => $student);
         $this->assertTrue($reqStudent->authorize());
 
-        $reqLecturer = new StoreSubmissionRequest();
+        $reqLecturer = new StoreSubmissionRequest;
         $reqLecturer->setUserResolver(fn () => $lecturer);
         $this->assertFalse($reqLecturer->authorize());
 
-        $reqAdmin = new StoreSubmissionRequest();
+        $reqAdmin = new StoreSubmissionRequest;
         $reqAdmin->setUserResolver(fn () => $admin);
         $this->assertFalse($reqAdmin->authorize());
     }
