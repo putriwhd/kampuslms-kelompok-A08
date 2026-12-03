@@ -257,5 +257,4 @@ class EnrollmentController extends Controller
 
         return back()->with('success', 'Permintaan pendaftaran mahasiswa '.$enrollmentRequest->student->name.' berhasil ditolak.');
     }
-
 }

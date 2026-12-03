@@ -65,7 +65,7 @@
                         <p class="assignment-due-date">
                             <span>Batas pengumpulan</span>
                             <strong>
-                                {{ $assignment->due_at?->format('d M Y, H:i') ?? '-' }}
+                                {{ $assignment->due_at?->translatedFormat('d M Y, H:i') ?? '-' }}
                             </strong>
                         </p>
                     </div>

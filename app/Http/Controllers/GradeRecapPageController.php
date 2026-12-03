@@ -32,6 +32,7 @@ class GradeRecapPageController extends Controller
                             'score' => $submission?->grade?->score,
                         ];
                     });
+
                     return [
                         'student_id' => $student->getKey(),
                         'student_name' => $student->name,

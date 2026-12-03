@@ -3,6 +3,7 @@
 Platform *Learning Management System* (LMS) berbasis web dan REST API yang dibangun dengan **Laravel 12** untuk mendukung pengelolaan mata kuliah, distribusi materi perkuliahan, penugasan, pengumpulan tugas, penilaian, serta notifikasi akademik bagi peran **Admin**, **Dosen**, dan **Mahasiswa**.
 
 **Tautan Aplikasi Live:** [https://kampuslms-kelompok-a08-production-66912567.up.railway.app]
+
 **Repositori GitHub:** [https://github.com/putriwhd/kampuslms-kelompok-A08]
 
 ---
@@ -134,7 +135,7 @@ Untuk memeriksa dan merapikan standar kode PHP dengan Laravel Pint:
 ./vendor/bin/pint --test
 ```
 
-Status rangkaian pengujian lokal saat ini: **119 passed (837 assertions)**.
+Status rangkaian pengujian lokal saat ini: **121 passed (844 assertions)**.
 
 ---
 

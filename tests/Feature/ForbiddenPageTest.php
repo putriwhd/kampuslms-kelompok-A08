@@ -21,4 +21,17 @@ class ForbiddenPageTest extends TestCase
             ->assertSee('hubungi')
             ->assertSee(route('dashboard'), false);
     }
+
+    public function test_custom_not_found_and_error_pages_render(): void
+    {
+        $this->get('/missing-page-for-error-view-test')
+            ->assertNotFound()
+            ->assertSee('Halaman Tidak Ditemukan');
+
+        $sessionExpiredPage = view('errors.419')->render();
+        $serverErrorPage = view('errors.500')->render();
+
+        $this->assertStringContainsString('Sesi Anda Telah Berakhir', $sessionExpiredPage);
+        $this->assertStringContainsString('Terjadi Kesalahan', $serverErrorPage);
+    }
 }

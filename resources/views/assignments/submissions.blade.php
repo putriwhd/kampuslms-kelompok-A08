@@ -21,7 +21,7 @@
                 <p>
                     <span>Batas Pengumpulan:</span>
                     <strong>
-                        {{ $assignment->due_at?->format('d M Y, H:i') ?? '—' }}
+                        {{ $assignment->due_at?->translatedFormat('d M Y, H:i') ?? '—' }}
                     </strong>
                 </p>
             </div>
@@ -58,7 +58,7 @@
             <div class="recap-stat-item">
                 <span class="recap-stat-icon">03</span>
                 <p class="recap-stat-value">{{ $totalNotSubmitted }}</p>
-                <p class="recap-stat-label">Belum Mengumpulkan</p>
+                <p class="recap-stat-label">Belum mengumpulkan</p>
             </div>
 
             <div class="recap-stat-item">
@@ -136,13 +136,13 @@
                                         </span>
                                     @else
                                         <span class="recap-status recap-status-danger">
-                                            Belum Mengumpulkan
+                                            Belum mengumpulkan
                                         </span>
                                     @endif
                                 </td>
 
                                 <td class="recap-date">
-                                    {{ $row['submitted_at']?->format('d M Y, H:i') ?? '—' }}
+                                    {{ $row['submitted_at']?->translatedFormat('d M Y, H:i') ?? '—' }}
                                 </td>
 
                                 <td>
@@ -154,7 +154,7 @@
                                         </span>
                                     @else
                                         <span class="recap-status recap-status-success">
-                                            Tepat Waktu
+                                            Tepat waktu
                                         </span>
                                     @endif
                                 </td>
