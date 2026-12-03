@@ -226,6 +226,7 @@ class AdminWebAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.courses.create'))
             ->assertOk()
+            ->assertDontSee('Cari dosen pengampu')
             ->assertSee('lecturers_page=2');
 
         $this->get(route('admin.courses.show', $course))

@@ -26,22 +26,6 @@
             </div>
         @endif
 
-        <form action="{{ route($role . '.courses.create', ['as' => $role]) }}" method="GET">
-            <label for="lecturer-search" class="form-label">Cari dosen pengampu</label>
-            <div class="form-actions">
-                <input
-                    id="lecturer-search"
-                    name="lecturer_search"
-                    type="search"
-                    class="form-input"
-                    value="{{ request('lecturer_search') }}"
-                    placeholder="Cari nama atau email dosen"
-                >
-                <button type="submit" class="secondary-btn">Cari</button>
-            </div>
-            {{ $lecturers->links('vendor.pagination.kampuslms') }}
-        </form>
-
         <form
             action="{{ route($role . '.courses.store', ['as' => $role]) }}"
             method="POST"
@@ -109,6 +93,12 @@
                 @error('lecturer_id')
                     <small id="lecturer-error" class="course-field-error">{{ $message }}</small>
                 @enderror
+
+                @if ($lecturers->hasPages())
+                    <div class="pagination-wrapper">
+                        {{ $lecturers->links('vendor.pagination.kampuslms') }}
+                    </div>
+                @endif
             </div>
 
             <div class="form-group">
